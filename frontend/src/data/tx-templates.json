@@ -1,0 +1,29 @@
+[
+  {
+    "id": "debit_success",
+    "patterns": [
+      "debited",
+      "deducted",
+      "withdrawn",
+      "sent"
+    ],
+    "status": "SUCCESS",
+    "template": {
+      "en": "Money has been successfully DEDUCTED from your account.",
+      "hi": "आपके खाते से पैसे सफलतापूर्वक काट लिए गए हैं।"
+    }
+  },
+  {
+    "id": "credit_success",
+    "patterns": [
+      "credited",
+      "received",
+      "deposited"
+    ],
+    "status": "SUCCESS",
+    "template": {
+      "en": "Money has been successfully ADDED to your account.",
+      "hi": "आपके खाते में पैसे सफलतापूर्वक आ गए हैं।"
+    }
+  }
+]

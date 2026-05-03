@@ -1,0 +1,915 @@
+TrustBank AI  |  Product Requirements Document     CONFIDENTIAL
+
+
+
+PRODUCT REQUIREMENTS DOCUMENT
+
+TrustBank AI
+
+AI Banking Assistant for Low Digital Literacy Users
+
+
+
+
+
+Version 1.0  |  May 2025
+
+Hackathon Build  |  Zero-Cost Implementation
+
+Problem Domain: UI & Experience for AI-First Apps
+
+
+
+1. Executive Summary
+
+TrustBank AI is an AI-first mobile banking assistant designed specifically for India's 450+ million low-digital-literacy users — including rural populations, senior citizens, first-time smartphone users, and farmers. These users are excluded from the benefits of digital banking because existing apps are text-heavy, English-first, and cognitively overwhelming.
+
+
+
+TrustBank AI solves this by combining voice-first interaction, regional language support, scam protection, and offline-first design into a single trust-centered experience. The entire solution is built on free, open-source, and browser-native technologies — zero paid APIs, zero cloud costs.
+
+
+
+Core Problem Statement
+
+• Millions of Indian users (rural, elderly, first-generation digital) struggle with complex banking apps
+
+• AI tools make it worse: too text-heavy, English-centric, and cognitively demanding
+
+• Result: financial exclusion, susceptibility to scams, avoidance of digital banking
+
+
+
+
+
+2. Goals & Success Metrics
+
+2.1 Primary Goals
+
+Enable a user with zero digital literacy to complete a basic banking action within 3 minutes via voice
+
+Support Hindi, Kannada, Telugu, Urdu, and English at launch
+
+Detect and block 100% of rule-matched scam patterns (fake OTP, phishing links)
+
+Achieve full functionality in offline mode for educational and KYC guidance flows
+
+Maintain zero paid API dependency across all features
+
+
+
+2.2 Success Metrics
+
+Task Completion Rate
+
+≥ 80% of test users complete a banking task without assistance
+
+Language Coverage
+
+5+ regional languages at launch via JSON config
+
+Scam Detection Rate
+
+100% detection of hardcoded scam patterns in test cases
+
+Offline Functionality
+
+100% of education & KYC content accessible without internet
+
+Onboarding Time
+
+< 60 seconds from app open to first task
+
+Accessibility Score
+
+WCAG 2.1 AA compliance for visual and motor accessibility
+
+
+
+3. Target Users & Personas
+
+3.1 Primary Personas
+
+
+
+Persona A: Ramesh — Farmer, 52, Andhra Pradesh
+
+Background
+
+Uses Android for calls only. Just received a Jan Dhan Yojana account.
+
+Pain Points
+
+Cannot read bank SMS, does not understand UPI, afraid of online fraud.
+
+Goal
+
+Check balance, send money to family in village, understand EMI for tractor loan.
+
+Language
+
+Telugu primary, basic Hindi.
+
+
+
+Persona B: Lata — Homemaker, 67, Bengaluru
+
+Background
+
+Uses WhatsApp for family. Was recently targeted by a fake OTP scam.
+
+Pain Points
+
+Cannot distinguish legitimate bank calls from fraudsters.
+
+Goal
+
+Safe way to do transactions. Understand account statements.
+
+Language
+
+Kannada primary.
+
+
+
+Persona C: Raju — Student, 19, First smartphone user, Bihar
+
+Background
+
+Just opened SBI account. Confused by banking jargon. No debit card experience.
+
+Pain Points
+
+Does not know what FD, KYC, or credit score means.
+
+Goal
+
+Learn banking step by step. Set up UPI. Understand savings.
+
+Language
+
+Hindi primary.
+
+
+
+3.2 User Types (Selectable at Onboarding)
+
+Beginner — first-time digital banking user
+
+Elderly — larger UI elements, slower voice pace, repeat prompts
+
+Farmer — agriculture-context financial guidance
+
+Student — educational tone, term explanations
+
+
+
+
+
+
+4. Feature Requirements
+
+All 14 features are zero-cost implementations. The table below summarizes each feature, its description, and priority tier.
+
+
+
+#
+
+Feature
+
+Description
+
+Priority
+
+Cost
+
+1
+
+Smart Onboarding
+
+Language & user profile selection (English, Hindi, Kannada, Telugu, Urdu). No API needed.
+
+P0 - Critical
+
+Free
+
+2
+
+Voice Banking Assistant
+
+Hands-free banking guidance using Browser Speech Recognition & SpeechSynthesis APIs.
+
+P0 - Critical
+
+Free
+
+3
+
+Local Language Banking Guide
+
+Pre-stored JSON translations explaining UPI, FD, EMI, KYC in regional languages.
+
+P0 - Critical
+
+Free
+
+4
+
+Scam Detection Engine
+
+Keyword-based rule engine to flag fake OTP requests, suspicious links, and phishing SMS.
+
+P0 - Critical
+
+Free
+
+5
+
+Transaction Explainer
+
+Maps raw banking events to plain-language explanations using static templates.
+
+P1 - High
+
+Free
+
+6
+
+KYC Assistant
+
+Decision-tree guided flows for PAN/Aadhaar linking and document upload.
+
+P1 - High
+
+Free
+
+7
+
+Banking Terms Simplifier
+
+Pre-built knowledge base explaining EMI, FD, Credit Score, Debit Card simply.
+
+P1 - High
+
+Free
+
+8
+
+PIN-less Authentication
+
+Device biometrics (Face/Fingerprint) via Android BiometricPrompt as fallback authentication.
+
+P1 - High
+
+Free
+
+9
+
+Trust Shield
+
+Visible privacy reassurance UI: OTP not stored, voice not stored, session auto-clear.
+
+P1 - High
+
+Free
+
+10
+
+Offline Mode
+
+All education, KYC help, and fraud awareness content cached locally for zero-internet use.
+
+P1 - High
+
+Free
+
+11
+
+Low-Bandwidth Mode
+
+Network detection triggers text-only, no-video, low-image UI automatically.
+
+P2 - Medium
+
+Free
+
+12
+
+Tutorial Videos
+
+Locally hosted MP4 screen recordings for UPI setup, money transfer, scam avoidance.
+
+P2 - Medium
+
+Free
+
+13
+
+Emergency Banking Help
+
+One-tap buttons for Card Blocked, Money Deducted, Fraud Call with static action flows.
+
+P2 - Medium
+
+Free
+
+14
+
+Confidence Layer
+
+AI assistant reassurance messages: 'You are safe', 'Let us verify step by step'.
+
+P2 - Medium
+
+Free
+
+
+
+
+
+
+5. Detailed Feature Specifications
+
+5.1 Smart Onboarding
+
+The onboarding flow is the user's first interaction. It must feel welcoming, visual, and language-agnostic.
+
+Screen 1: Language selection grid — flag icons + language name in native script
+
+Screen 2: User type selection — illustrated cards (Farmer, Student, Elderly, Beginner)
+
+Data stored locally in JSON; no account creation required
+
+Voice narration of instructions begins immediately on screen load
+
+Implementation: Pure frontend + local JSON configs, no API required
+
+
+
+5.2 Voice Banking Assistant
+
+The core interaction mechanism. Users speak naturally; the assistant responds in voice and text.
+
+Uses Web Speech API (SpeechRecognition) for input
+
+Uses SpeechSynthesis for output, language-matched to user's selected language
+
+On Android: SpeechRecognizer API as alternative
+
+Supported commands (examples):
+
+"Check balance help" — explains how to check balance via UPI/USSD
+
+"How to send money" — step-by-step UPI transfer walkthrough
+
+"What is FD" — explains Fixed Deposit in selected language
+
+"Is this call safe" — triggers Scam Detection Engine
+
+Fallback: if speech is unclear, show text prompt asking user to retry
+
+Cost: Zero — fully browser-native
+
+
+
+5.3 Local Language Banking Guide
+
+A comprehensive offline-first knowledge base for banking concepts in regional languages.
+
+Content stored as structured JSON files per language
+
+Covers: UPI, NEFT, RTGS, FD, RD, EMI, KYC, Aadhaar linking, Savings Account, Net Banking
+
+Each concept has: Plain-language definition, Example scenario, Common mistakes, Voice pronunciation
+
+Searchable by voice or keyword
+
+Cost: Zero — static content, no API
+
+
+
+5.4 Scam Detection Engine
+
+Rule-based keyword and pattern engine to protect users from common banking fraud scenarios.
+
+Triggers: user can paste/type suspicious SMS, describe a phone call, or show a screenshot
+
+Detection rules (hardcoded):
+
+"Share OTP" — IMMEDIATE RED ALERT: Banks never ask for OTP
+
+"Remote access" / "AnyDesk" — Screen sharing scam warning
+
+"You won a prize" + link — Phishing link alert
+
+Unusual UPI collect request — Prompt user to verify sender
+
+Alert UI: Full-screen red overlay with large warning icon, voice alert in user's language
+
+Action buttons: Block Number, Report, Learn How to Stay Safe
+
+Cost: Zero — rule-based engine, no ML API
+
+
+
+5.5 Transaction Explainer
+
+Converts raw banking SMS/event codes into plain-language explanations with emotional reassurance.
+
+Input: User pastes or speaks the SMS text
+
+Output: Simplified explanation + status (Success / Pending / Failed)
+
+Examples:
+
+"₹500 debited from A/c XX1234" → "₹500 was successfully sent. Your account ending 1234 was used."
+
+"Transaction pending" → "Your payment is still being processed. Wait 30 minutes."
+
+Implementation: Template matching on keywords (debited, credited, pending, failed)
+
+
+
+5.6 KYC Assistant
+
+Guided decision-tree flows for completing KYC requirements without needing to visit a branch.
+
+Modules: PAN Card linking, Aadhaar linking, Document upload guidance, Video KYC steps
+
+Each step narrated in voice with visual icons
+
+If user is stuck: Emergency Help button connects to bank's official helpline
+
+Implementation: Static decision tree stored as JSON flow graph
+
+
+
+5.7 Banking Terms Simplifier
+
+One-tap glossary for demystifying banking jargon, presented in the user's selected language.
+
+25+ terms at launch: EMI, FD, RD, NEFT, RTGS, UPI, IFSC, KYC, Credit Score, Debit Card, Net Banking, Cheque, NACH, CIBIL, Loan Tenure, Collateral, Nominee, Lien, Overdraft, USSD
+
+Each term: Simple definition, visual metaphor, audio pronunciation, example
+
+Cost: Zero — static pre-built knowledge base
+
+
+
+5.8 PIN-less Authentication
+
+Biometric fallback for users who forget their banking PIN.
+
+Uses Android BiometricPrompt API (fingerprint / face unlock)
+
+On unsupported devices: fallback to security question flow
+
+For hackathon demo: simulate biometric with a mock unlock screen
+
+Does NOT replace bank authentication — guides user to use device biometrics for app access
+
+
+
+5.9 Trust Shield
+
+A dedicated transparency screen that builds user confidence in the app's safety.
+
+Always-visible trust badge on home screen
+
+Detailed Trust Shield screen shows:
+
+Your OTP is NEVER stored or shared
+
+Your voice recordings are NEVER saved
+
+Session auto-clears after 5 minutes of inactivity
+
+You can delete all your data anytime
+
+Implementation: Local session management + UI screens, no server needed
+
+
+
+5.10 Offline Mode
+
+Full offline functionality for all non-transactional features.
+
+Service Worker caches all educational content, glossary, KYC flows, tutorial videos at install
+
+Offline features: Banking Education, Scam Awareness, KYC Guidance, Emergency Contacts, Glossary
+
+Online-only features: Live balance check, Transaction initiation
+
+Clear offline indicator in UI when network is unavailable
+
+
+
+5.11 Low-Bandwidth Mode
+
+Automatic UI adaptation when network speed is poor.
+
+Uses Network Information API (navigator.connection) to detect 2G / slow network
+
+Auto-switches to: Text-only layout, No video loading, Compressed images only, Simplified animations
+
+Manual toggle also available in Settings
+
+
+
+5.12 Tutorial Videos
+
+Short, locally hosted screen-recorded tutorials for key banking actions.
+
+Videos: How to send money via UPI, How to set UPI PIN, How to check balance, How to avoid scams, How to do KYC
+
+All videos stored as local MP4 files — no streaming service dependency
+
+Subtitles in selected regional language
+
+Auto-pauses and resumes on voice assistant trigger
+
+
+
+5.13 Emergency Banking Help
+
+One-tap emergency action panel for critical banking situations.
+
+Triggers: Card Blocked, Unauthorized Deduction, Fraud Call Received, UPI Fraud
+
+Each trigger: Immediate clear instruction steps + bank helpline numbers + RBI complaint link
+
+Accessible from home screen bottom bar at all times
+
+Works offline — all helpline numbers and steps cached locally
+
+
+
+5.14 Confidence Layer
+
+Continuous emotional reassurance woven throughout the entire user experience.
+
+Assistant uses calming, trust-building language in all flows:
+
+"You are safe. Let's verify this step by step."
+
+"Your money is secure. This is a normal transaction."
+
+"Take your time. There's no rush."
+
+Visual: Green checkmark animations, reassuring icons, friendly avatar
+
+Tone tuned per user type: Extra slow and reassuring for Elderly persona
+
+
+
+
+
+
+6. Technical Architecture & Stack
+
+The entire TrustBank AI system is built using free, open-source, and browser-native technologies. Zero paid APIs or cloud services are required.
+
+
+
+Layer
+
+Technology
+
+Reason / Notes
+
+Frontend
+
+React.js / HTML + CSS + JS
+
+Component-based UI, rapid prototyping, cross-platform
+
+Backend
+
+Python + Flask
+
+Lightweight REST API for rule engine and data serving
+
+Database
+
+SQLite / JSON files
+
+Zero-config storage for user prefs, glossary, translations
+
+Voice Input
+
+Web Speech API (SpeechRecognition)
+
+Browser-native, free, no API key required
+
+Voice Output
+
+Web Speech Synthesis API
+
+Browser-native TTS, supports multiple languages
+
+Mobile Voice
+
+Android SpeechRecognizer API
+
+Native Android voice input for mobile app build
+
+Biometrics
+
+Android BiometricPrompt API
+
+Fingerprint/face unlock, device-native, free
+
+Offline Cache
+
+Service Workers + Cache API
+
+Progressive Web App offline capability
+
+Network Detect
+
+Network Information API
+
+navigator.connection for bandwidth detection
+
+AI Logic
+
+Rule-based system + templates
+
+No LLM API — keyword matching + decision trees
+
+Videos
+
+Local MP4 files
+
+Self-recorded tutorials, no streaming service needed
+
+Translations
+
+JSON language packs
+
+Maintainable, offline-ready language files
+
+
+
+What We Are NOT Using (Cost Avoidance)
+
+❌  Paid LLM APIs (OpenAI, Gemini, Claude API)  — replaced by rule-based engine + templates
+
+❌  Cloud Speech APIs (Google Cloud Speech, AWS Transcribe)  — replaced by browser Web Speech API
+
+❌  Paid OCR APIs  — replaced by manual input + guided flows
+
+❌  Paid Fraud Detection APIs  — replaced by keyword rule engine
+
+❌  Any cloud database (Firebase, Supabase)  — replaced by SQLite + JSON
+
+
+
+
+
+7. Key User Flows
+
+7.1 First-Time Onboarding Flow
+
+App opens → Auto-detect device language as default
+
+Screen: Language selection grid (native script labels + icons)
+
+Screen: User type selection (illustrated cards)
+
+Brief voice introduction in selected language
+
+Home screen loads with Trust Shield badge visible
+
+
+
+7.2 Voice Banking Query Flow
+
+User taps microphone button on Home screen
+
+SpeechRecognition API activates — visual pulse animation shown
+
+User speaks query (e.g., "UPI kya hota hai?")
+
+Text displayed on screen for confirmation
+
+Rule engine matches query to knowledge base response
+
+SpeechSynthesis reads response aloud in user's language
+
+Option to repeat, go deeper, or ask a new question
+
+
+
+7.3 Scam Detection Flow
+
+User receives suspicious call/SMS
+
+Opens app → taps "Check if it's a Scam" (large, always-visible button)
+
+User types/pastes suspicious text OR speaks it
+
+Rule engine scans for scam keywords
+
+If scam detected: Full-screen RED ALERT overlay, voice warning
+
+Options: Block Number | Report Fraud | Learn More | Call Bank Official
+
+If safe: Green confirmation with brief safety explanation
+
+
+
+8. Non-Functional Requirements
+
+8.1 Performance
+
+App loads in < 3 seconds on 2G network
+
+Voice response latency < 1.5 seconds from end of speech
+
+Offline mode available within 500ms of network loss detection
+
+
+
+8.2 Accessibility
+
+Minimum font size 16px (18px for Elderly mode)
+
+All interactive elements minimum 48x48dp touch target
+
+High contrast mode available (WCAG AA contrast ratio ≥ 4.5:1)
+
+Full app navigable by voice without any touch
+
+Screen reader compatible (ARIA labels on all elements)
+
+
+
+8.3 Security & Privacy
+
+No voice data transmitted or stored — processing is entirely on-device
+
+No OTP ever stored in app storage
+
+Session auto-clears after 5 minutes of inactivity
+
+LocalStorage/SQLite data can be deleted by user at any time
+
+No third-party analytics or tracking SDKs
+
+
+
+8.4 Compatibility
+
+Android 7.0+ (API Level 24+) for mobile
+
+Progressive Web App: Chrome 80+, Firefox 78+, Safari 14+
+
+Minimum RAM: 1GB (optimized for entry-level devices)
+
+Screen sizes: 4.5" to 6.7" optimized
+
+
+
+
+
+
+9. Development Roadmap
+
+
+
+Phase
+
+Milestone
+
+Duration
+
+Deliverables
+
+Phase 1
+
+Foundation & Core Voice
+
+Week 1–2
+
+Onboarding, Language JSON packs, Voice Assistant (input + output), Home UI
+
+Phase 2
+
+Knowledge & Safety
+
+Week 3–4
+
+Glossary, Scam Detection Engine, Transaction Explainer, KYC Decision Tree
+
+Phase 3
+
+Offline & Adaptive UI
+
+Week 5–6
+
+Service Worker caching, Low-Bandwidth mode, Offline mode testing
+
+Phase 4
+
+Trust & Confidence UX
+
+Week 7
+
+Trust Shield, Confidence Layer, Emergency Help, Biometric auth
+
+Phase 5
+
+Media & Polish
+
+Week 8
+
+Tutorial videos, Accessibility audit, Performance optimization, Demo prep
+
+
+
+10. Risks & Mitigations
+
+Web Speech API browser coverage
+
+Fallback to text input on unsupported browsers; test on Chrome Android primarily
+
+Regional language speech accuracy
+
+For hackathon: voice input in English/Hindi; typed input for other languages
+
+Offline video storage (MP4 size)
+
+Compress videos to < 5MB each; use WebM format for smaller size
+
+Biometric hardware availability
+
+Simulate with mock unlock screen if hardware unavailable during demo
+
+Low-end device performance
+
+Profile on 1GB RAM device; lazy-load all non-critical assets
+
+Scam rule completeness
+
+Supplement with a "When in Doubt" catch-all prompt for unmatched patterns
+
+
+
+11. Out of Scope (v1.0)
+
+Real banking account integration (no core banking APIs in hackathon build)
+
+Live transaction execution (simulated/demo only)
+
+Custom trained ML/NLP models for voice recognition
+
+iOS native app (Android + PWA priority for v1)
+
+Backend user accounts / cloud sync
+
+Payment gateway integration
+
+
+
+12. Appendix
+
+12.1 Language Pack Structure (JSON Schema)
+
+{
+  "lang": "kn",
+  "displayName": "ಕನ್ನಡ",
+  "terms": {
+    "upi": {
+      "title": "UPI ಎಂದರೇನು?",
+      "definition": "UPI ಒಂದು ತ್ವರಿತ ಹಣ ವರ್ಗಾಯಿಸುವ ವ್ಯವಸ್ಥೆ...",
+      "example": "ನೀವು ₹100 ಕಳಿಸಲು UPI ID ಬಳಸಬಹುದು"
+    }
+  }
+}
+
+
+
+12.2 Scam Rule Engine Schema
+
+{
+  "rules": [
+    {
+      "id": "otp_share",
+      "keywords": ["share otp", "otp bhejo", "otp batao"],
+      "severity": "CRITICAL",
+      "message_en": "ALERT: Banks NEVER ask for OTP. This is a scam!",
+      "action": "RED_SCREEN"
+    }
+  ]
+}
+
+
+
+
+
+TrustBank AI — PRD v1.0  |  Prepared for Hackathon Submission
+
+Built to make digital banking safe, simple, and human for every Indian.
+
+	TrustBank AI  —  PRD v1.0  |  May 2025	Page  of

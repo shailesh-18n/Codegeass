@@ -1,0 +1,86 @@
+{
+  "onboarding": {
+    "title": "Welcome to TrustBank AI",
+    "pickLang": "Select your language",
+    "pickType": "I am a...",
+    "continue": "Continue"
+  },
+  "home": {
+    "welcome": "Hello",
+    "voicePrompt": "Tap to speak",
+    "voiceHelp": "Voice Help",
+    "learnBanking": "Learn Banking",
+    "checkScam": "Check Scam",
+    "myTransactions": "My Transactions",
+    "kycHelp": "KYC Help",
+    "emergency": "Emergency",
+    "learn": "Learn",
+    "video": "Videos",
+    "scam": "Scam Check",
+    "sms": "SMS",
+    "kyc": "KYC",
+    "sos": "SOS",
+    "tip": "Tip"
+  },
+  "voice": {
+    "listening": "Listening...",
+    "tapToSpeak": "Tap mic to speak",
+    "notUnderstood": "I didn't catch that, please try again.",
+    "listenAgain": "Listen Again",
+    "clear": "Clear",
+    "typeHere": "Type here...",
+    "ask": "Ask",
+    "thinking": "Thinking..."
+  },
+  "scam": {
+    "alertTitle": "Scam Alert",
+    "safe": "You are safe"
+  },
+  "emergency": {
+    "title": "Emergency Help"
+  },
+  "trust": {
+    "title": "Trust Shield"
+  },
+  "kyc": {
+    "title": "KYC Assistant",
+    "pan": "Link PAN",
+    "aadhaar": "Link Aadhaar",
+    "upload": "Upload Documents",
+    "videoKyc": "Video KYC"
+  },
+  "learn": {
+    "title": "Banking Guide",
+    "search": "Search topics...",
+    "topics": "Topics"
+  },
+  "glossary": {
+    "title": "Banking Glossary",
+    "listen": "Listen"
+  },
+  "tutorial": {
+    "title": "Tutorials",
+    "watch": "Watch Video"
+  },
+  "ui": {
+    "scamTitle": "Scam Checker",
+    "scamDesc": "Describe the suspicious message or call.",
+    "tapToSpeak": "Tap to Speak",
+    "listening": "Listening...",
+    "orPaste": "Or Paste Text:",
+    "pasteScam": "Paste suspicious SMS here...",
+    "checkNow": "Check Now",
+    "smsTitle": "SMS Explainer",
+    "smsDesc": "Read or paste your bank SMS to understand it.",
+    "speakSms": "Speak your SMS",
+    "pasteSms": "Paste bank SMS here...",
+    "explainSms": "Explain SMS",
+    "reading": "Reading...",
+    "safeStatus": "This looks safe",
+    "safeDesc": "We didn't detect any known scam patterns. But never share your OTP or PIN.",
+    "success": "Success",
+    "failed": "Failed",
+    "pending": "Pending",
+    "nextSteps": "Next Steps:"
+  }
+}

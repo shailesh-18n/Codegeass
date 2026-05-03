@@ -1,0 +1,235 @@
+
+
+TrustBank AI
+Architecture & Team Playbook
+
+
+
+
+
+1. Technology Stack (100% Free  ·  AI-Hybrid)
+
+
+
+1.1  AI Hybrid Routing Architecture
+The smartRouter.js is the brain of the online/offline switch. It is called by every feature that needs an intelligent response.
+
+
+User Input
+    ↓
+scamEngine.js  ← Always runs first, regardless of network (safety-critical)
+    ↓ (if not a scam)
+useNetwork.js  ← checks isOnline + isSlowNetwork
+    ↓
+isOnline && !isSlowNetwork
+    YES → askGemini(message, lang)  ← geminiEngine.js
+           ↓ success → return { source: 'gemini', reply }
+           ↓ fail/timeout → silent fallback ↓
+    NO  → ruleEngine(message, lang)  ← voiceRouter / scamEngine / txExplainer
+           ↓
+           return { source: 'offline', reply }
+    ↓
+VoiceAssistant.jsx renders reply + shows source badge
+useTTS.js speaks reply in user's language
+
+2. Codebase Architecture & Folder Structure
+New files added for Gemini AI layer are marked with ★. All other files unchanged from original architecture.
+
+trustbank-ai/
+├── frontend/
+│   ├── .env                         ★ NEW — VITE_GEMINI_API_KEY (gitignored)
+│   ├── public/
+│   │   ├── sw.js                    ← Service Worker (Phase 4)
+│   │   └── videos/                  ← Local MP4 tutorial files (Phase 2)
+│   ├── src/
+│   │   ├── main.jsx                 ← App entry point (Phase 1)
+│   │   ├── App.jsx                  ← Router + layout shell (Phase 1)
+│   │   ├── pages/
+│   │   │   ├── Onboarding.jsx       ← Language + user type select (Phase 1)
+│   │   │   ├── Home.jsx             ← Dashboard (Phase 4)
+│   │   │   ├── VoiceAssistant.jsx   ★ MODIFIED — now uses smartRouter (Phase 1→3)
+│   │   │   ├── Learn.jsx            ← Banking guide + glossary (Phase 2)
+│   │   │   ├── KYC.jsx              ← KYC decision tree (Phase 2)
+│   │   │   ├── ScamCheck.jsx        ← Scam detection UI (Phase 3)
+│   │   │   ├── Transactions.jsx     ← Transaction explainer (Phase 3)
+│   │   │   ├── Emergency.jsx        ← Emergency help (Phase 3)
+│   │   │   └── TrustShield.jsx      ← Trust shield screen (Phase 4)
+│   │   ├── components/
+│   │   │   ├── VoiceButton.jsx      ← Mic button + animation (Phase 1)
+│   │   │   ├── LanguageSelector.jsx ← Flag grid picker (Phase 1)
+│   │   │   ├── PersonaCard.jsx      ← User type card (Phase 1)
+│   │   │   ├── GlossaryCard.jsx     ← Term definition card (Phase 2)
+│   │   │   ├── DecisionNode.jsx     ← KYC tree node (Phase 2)
+│   │   │   ├── ScamAlert.jsx        ← Red alert overlay (Phase 3)
+│   │   │   ├── ConfidenceMsg.jsx    ← Reassurance banner (Phase 3)
+│   │   │   ★ AISourceBadge.jsx      ★ NEW — shows 'AI' vs 'Offline' indicator
+│   │   │   ├── TrustBadge.jsx       ← Always-visible trust badge (Phase 4)
+│   │   │   ├── OfflineBanner.jsx    ← Network status bar (Phase 4)
+│   │   │   └── EmergencyFAB.jsx     ← Floating emergency button (Phase 3/4)
+│   │   ├── hooks/
+│   │   │   ├── useSpeech.js         ← SpeechRecognition wrapper (Phase 1)
+│   │   │   ├── useTTS.js            ← SpeechSynthesis wrapper (Phase 1)
+│   │   │   ├── useLanguage.js       ← Active language + t() translate fn (Phase 1)
+│   │   │   ├── useNetwork.js        ← Online/offline + bandwidth detect (Phase 4)
+│   │   │   └── useBiometric.js      ← Simulated biometric hook (Phase 4)
+│   │   ├── data/
+│   │   │   ├── languages/
+│   │   │   │   ├── en.json  hi.json  kn.json  te.json  ur.json
+│   │   │   ├── glossary.json
+│   │   │   ├── kyc-tree.json
+│   │   │   ├── scam-rules.json
+│   │   │   ├── tx-templates.json
+│   │   │   └── emergency.json
+│   │   ├── engine/
+│   │   │   ├── voiceRouter.js       ← Voice cmd → feature mapping (Phase 1)
+│   │   │   ├── kycRunner.js         ← Decision tree traversal (Phase 2)
+│   │   │   ├── scamEngine.js        ← Keyword rule matcher (Phase 3)
+│   │   │   ├── txExplainer.js       ← SMS → plain English (Phase 3)
+│   │   │   ★ geminiEngine.js        ★ NEW — Gemini API wrapper (Phase 3)
+│   │   │   ★ smartRouter.js         ★ NEW — online/offline decision router (Phase 3)
+│   │   └── styles/
+│   │       └── globals.css
+│   ├── vite.config.js
+│   └── package.json
+├── backend/
+│   ├── app.py
+│   ├── routes/   scam.py  explain.py  kyc.py
+│   ├── engine/   scam_engine.py  tx_engine.py
+│   ├── data/     scam_rules.json  tx_templates.json
+│   ├── db.py
+│   └── requirements.txt
+├── shared/
+│   ├── INTERFACE.md
+│   └── MOCK_DATA.md
+└── README.md
+
+3. Interface Contracts (Phase Boundaries)
+3.1  useLanguage Hook — Phase 1 exports, all phases consume
+import { useLanguage } from '../hooks/useLanguage'
+const { lang, setLang, t } = useLanguage()
+
+// t(key) looks up translations/[lang].json
+// ALL user-visible strings use t() — never hardcode English
+// Gemini is also prompted with lang so it replies in the right language
+3.2  useSpeech + useTTS Hooks — Phase 1 exports, all phases consume
+const { transcript, listening, startListening, stopListening } = useSpeech()
+const { speak, cancel, speaking } = useTTS()
+
+// Phase 3 smartRouter result is always passed to speak() after getting reply
+// TTS works offline — it uses browser SpeechSynthesis, not any API
+3.3  smartRouter.js — ★ NEW — Phase 3 exports, Phase 1 VoiceAssistant consumes
+import { smartAnswer } from '../engine/smartRouter'
+
+// Input:
+smartAnswer(userMessage: string, lang: string, isOnline: boolean)
+
+// Output:
+→ {
+    source: 'gemini' | 'offline',   // which engine answered
+    reply: string,                   // the text response
+    isScam?: boolean,                // set if scam was detected
+    severity?: 'CRITICAL'|'HIGH'|'MEDIUM'
+  }
+
+// Scam check ALWAYS runs locally first — even when online
+// If Gemini fails or times out → silently falls back to rule engine
+// Slow 2G networks → skip Gemini, use rules directly
+3.4  geminiEngine.js — ★ NEW — Phase 3 builds, smartRouter consumes
+import { askGemini } from '../engine/geminiEngine'
+
+// Input:
+askGemini(userMessage: string, lang: string)
+
+// Output: Promise<string>  — throws on failure (caller handles fallback)
+
+// System context injected automatically:
+// 'You are TrustBank AI, a banking assistant for low-digital-literacy
+//  users in India. Reply in the user language. Keep answers simple.
+//  Never ask for OTP, password, or card number.'
+3.5  scamEngine.js — Phase 3 exports, Phase 4 home screen consumes
+checkScam(text: string)
+→ { isScam: boolean, severity: 'CRITICAL'|'HIGH'|'MEDIUM', ruleId: string, message: string }
+
+// This runs BEFORE Gemini in smartRouter — scam detection is never delegated to AI
+// Gemini is NOT used for scam detection — rules are deterministic and safer
+3.6  Backend API endpoints — Phase 1 scaffolds, Phase 3 fills
+POST /api/scam-check   body: { text: string, lang: string }
+→ { isScam, severity, message }
+
+POST /api/explain-tx   body: { smsText: string, lang: string }
+→ { summary, status, nextSteps }
+
+GET  /api/kyc-step     query: ?nodeId=root&lang=hi
+→ { question, options: [{label, nextId}], isFinal }
+
+// Note: Gemini is called CLIENT-SIDE only (frontend/src/engine/geminiEngine.js)
+// The API key lives in frontend/.env — backend does not need it
+
+4. Phase Breakdown & Member Assignments
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5. Responsibility Matrix
+✅ = Owns   🤝 = Collaborates   👀 = Reviews   – = Not involved
+
+
+6. Token Management Strategy
+6.1  Account Assignment
+
+6.2  Parallel Work Strategy
+Member 2 starts glossary.json and language packs IMMEDIATELY — zero code dependency
+Member 3 starts scam-rules.json and tx-templates.json IMMEDIATELY — pure JSON data
+Member 1 sets up project → commits folder structure → all others clone
+Each member works only in their phase folders — zero merge conflicts
+★ Member 3 builds geminiEngine.js and smartRouter.js after Member 1 commits useNetwork stub
+
+6.3  Mid-Phase Account Switch Protocol
+
+6.4  Token Efficiency Tips
+Ask for ONE file at a time — 'just geminiEngine.js, no explanation'
+'Generate only the JSON data, no code' for data-only tasks
+'Skip [filename], already done' for completed files
+For Gemini integration: 'just the smartRouter.js with inline comments only'
+
+7. Git Workflow
+
+7.1  Merge Order
+Phase 1 → main first (foundation must be stable before others merge)
+Phase 2 → phase/4-ux (Member 4 merges after Phase 2 complete)
+Phase 3 → phase/4-ux (Member 4 merges after Phase 3 complete — includes Gemini files)
+phase/4-ux → main (final integration, Member 4 resolves any conflicts)
+
+7.2  Commit Convention
+feat(phase1): add voice recognition hook with browser fallback
+feat(phase2): add Kannada language pack + 25 glossary terms
+feat(phase3): implement Gemini AI engine with offline fallback
+feat(phase3): add smartRouter — online/offline decision routing
+feat(phase3): implement scam detection engine with 20 rules
+fix(phase4): resolve service worker cache miss on kyc-tree.json
+chore: add VITE_GEMINI_API_KEY to .env.example (no real key)
+
+8. Hackathon Demo Flow (3 Minutes)
+This demo now showcases BOTH the Gemini AI online mode AND offline fallback.
+
+
+
+
+TrustBank AI — Architecture & Team Playbook  v2.0  |  Built with Antigravity  |  Gemini AI Edition
+Four members. Four phases. One mission — banking for every Indian.

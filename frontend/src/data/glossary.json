@@ -1,0 +1,410 @@
+[
+  {
+    "id": "upi",
+    "icon": "📱",
+    "title": {
+      "en": "UPI",
+      "hi": "UPI",
+      "kn": "ಯುಪಿಐ"
+    },
+    "definition": {
+      "en": "Send money instantly using a mobile app.",
+      "hi": "मोबाइल ऐप का उपयोग करके तुरंत पैसे भेजें।",
+      "kn": "ಮೊಬೈಲ್ ಆಪ್ ಬಳಸಿ ತಕ್ಷಣ ಹಣ ಕಳುಹಿಸಿ."
+    }
+  },
+  {
+    "id": "neft",
+    "icon": "🏦",
+    "title": {
+      "en": "NEFT",
+      "hi": "NEFT",
+      "kn": "ಎನ್‌ಇಎಫ್‌ಟಿ"
+    },
+    "definition": {
+      "en": "Transfer money between different banks nationwide.",
+      "hi": "देश भर में विभिन्न बैंकों के बीच पैसे ट्रांसफर करें।",
+      "kn": "ದೇಶಾದ್ಯಂತ ವಿವಿಧ ಬ್ಯಾಂಕ್‌ಗಳ ನಡುವೆ ಹಣ ವರ್ಗಾಯಿಸಿ."
+    }
+  },
+  {
+    "id": "imps",
+    "icon": "⚡",
+    "title": {
+      "en": "IMPS",
+      "hi": "IMPS",
+      "kn": "ಐಎಂಪಿಎಸ್"
+    },
+    "definition": {
+      "en": "Instant inter-bank money transfer service.",
+      "hi": "तत्काल अंतर-बैंक धन हस्तांतरण सेवा।",
+      "kn": "ತಕ್ಷಣದ ಇಂಟರ್-ಬ್ಯಾಂಕ್ ಹಣ ವರ್ಗಾವಣೆ ಸೇವೆ."
+    }
+  },
+  {
+    "id": "rtgs",
+    "icon": "💸",
+    "title": {
+      "en": "RTGS",
+      "hi": "RTGS",
+      "kn": "ಆರ್‌ಟಿಜಿಎಸ್"
+    },
+    "definition": {
+      "en": "Real-time large money transfers between banks.",
+      "hi": "बैंकों के बीच रीयल-टाइम बड़ा धन हस्तांतरण।",
+      "kn": "ದೊಡ್ಡ ಮೊತ್ತದ ತ್ವರಿತ ಹಣ ವರ್ಗಾವಣೆ."
+    }
+  },
+  {
+    "id": "fd",
+    "icon": "💰",
+    "title": {
+      "en": "FD",
+      "hi": "FD",
+      "kn": "ಫಿಕ್ಸೆಡ್ ಡೆಪಾಸಿಟ್"
+    },
+    "definition": {
+      "en": "Fixed Deposit for saving money with higher interest.",
+      "hi": "अधिक ब्याज के साथ पैसा बचाने के लिए फिक्स्ड डिपॉजिट।",
+      "kn": "ನಿಗದಿತ ಅವಧಿಗೆ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಹಣವಿಟ್ಟು ಹೆಚ್ಚು ಬಡ್ಡಿ ಗಳಿಸಿ."
+    }
+  },
+  {
+    "id": "rd",
+    "icon": "🔄",
+    "title": {
+      "en": "RD",
+      "hi": "RD",
+      "kn": "ಆರ್‌ಡಿ"
+    },
+    "definition": {
+      "en": "Recurring Deposit. Save a fixed amount every month.",
+      "hi": "हर महीने एक निश्चित राशि बचाने के लिए आवर्ती जमा।",
+      "kn": "ಬಡ್ಡಿ ಗಳಿಸಲು ಪ್ರತಿ ತಿಂಗಳು ಸ್ವಲ್ಪ ಹಣವನ್ನು ಉಳಿತಾಯ ಮಾಡಿ."
+    }
+  },
+  {
+    "id": "kyc",
+    "icon": "🆔",
+    "title": {
+      "en": "KYC",
+      "hi": "KYC",
+      "kn": "ಕೆವೈಸಿ"
+    },
+    "definition": {
+      "en": "Identity verification required by the bank.",
+      "hi": "बैंक द्वारा आवश्यक पहचान सत्यापन।",
+      "kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಲು ಗುರುತಿನ ಪರಿಶೀಲನೆ."
+    }
+  },
+  {
+    "id": "phishing",
+    "icon": "🎣",
+    "title": {
+      "en": "Scam",
+      "hi": "घोटाला",
+      "kn": "ಫಿಶಿಂಗ್"
+    },
+    "definition": {
+      "en": "A fake message or call trying to steal your data.",
+      "hi": "आपका डेटा चुराने की कोशिश करने वाला एक नकली संदेश या कॉल।",
+      "kn": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಕದಿಯಲು ಕಳುಹಿಸುವ ನಕಲಿ ಸಂದೇಶ ಅಥವಾ ಇಮೇಲ್."
+    }
+  },
+  {
+    "id": "atm",
+    "icon": "🏧",
+    "title": {
+      "en": "ATM",
+      "hi": "ATM",
+      "kn": "ಎಟಿಎಂ"
+    },
+    "definition": {
+      "en": "Machine to withdraw cash anytime.",
+      "hi": "कभी भी नकद निकालने की मशीन।",
+      "kn": "ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಬ್ಯಾಂಕ್ ಖಾತೆಯಿಂದ ಹಣ ಹಿಂಪಡೆಯುವ ಯಂತ್ರ."
+    }
+  },
+  {
+    "id": "pin",
+    "icon": "🔢",
+    "title": {
+      "en": "PIN",
+      "hi": "PIN"
+    },
+    "definition": {
+      "en": "Secret code for your card. Never share it.",
+      "hi": "आपके कार्ड के लिए गुप्त कोड। इसे कभी साझा न करें।"
+    }
+  },
+  {
+    "id": "otp",
+    "icon": "✉️",
+    "title": {
+      "en": "OTP",
+      "hi": "OTP",
+      "kn": "ಒಟಿಪಿ"
+    },
+    "definition": {
+      "en": "One-Time Password sent to your phone for security.",
+      "hi": "सुरक्षा के लिए आपके फोन पर भेजा गया वन-टाइम पासवर्ड।",
+      "kn": "ನಿಮ್ಮ ವಹಿವಾಟುಗಳನ್ನು ಖಚಿತಪಡಿಸಲು ಒಂದು ಬಾರಿಯ ಪಾಸ್‌ವರ್ಡ್."
+    }
+  },
+  {
+    "id": "cvv",
+    "icon": "💳",
+    "title": {
+      "en": "CVV",
+      "hi": "CVV",
+      "kn": "ಸಿವಿವಿ"
+    },
+    "definition": {
+      "en": "3-digit security code on the back of your card.",
+      "hi": "आपके कार्ड के पीछे 3 अंकों का सुरक्षा कोड।",
+      "kn": "ಆನ್‌ಲೈನ್ ಪಾವತಿಗೆ ಬಳಸುವ ಕಾರ್ಡ್ ಹಿಂದಿನ 3-ಅಂಕಿಯ ಕೋಡ್."
+    }
+  },
+  {
+    "id": "ifsc",
+    "icon": "🏢",
+    "title": {
+      "en": "IFSC",
+      "hi": "IFSC"
+    },
+    "definition": {
+      "en": "Code identifying a specific bank branch.",
+      "hi": "एक विशिष्ट बैंक शाखा की पहचान करने वाला कोड।"
+    }
+  },
+  {
+    "id": "emi",
+    "icon": "📅",
+    "title": {
+      "en": "EMI",
+      "hi": "EMI",
+      "kn": "ಇಎಂಐ"
+    },
+    "definition": {
+      "en": "Equated Monthly Installment to repay a loan.",
+      "hi": "ऋण चुकाने के लिए समान मासिक किस्त।",
+      "kn": "ನಿಮ್ಮ ಸಾಲವನ್ನು ತೀರಿಸಲು ನೀವು ಪಾವತಿಸುವ ಮಾಸಿಕ ಕಂತು."
+    }
+  },
+  {
+    "id": "cibil",
+    "icon": "📊",
+    "title": {
+      "en": "CIBIL",
+      "hi": "CIBIL",
+      "kn": "ಸಿಬಿಲ್ ಸ್ಕೋರ್"
+    },
+    "definition": {
+      "en": "Your credit score reflecting loan repayment history.",
+      "hi": "ऋण चुकाने का इतिहास दर्शाने वाला आपका क्रेडिट स्कोर।",
+      "kn": "ಸಾಲ ಪಡೆಯುವ ನಿಮ್ಮ ಅರ್ಹತೆಯನ್ನು ತೋರಿಸುವ ಸಂಖ್ಯೆ."
+    }
+  },
+  {
+    "id": "npa",
+    "icon": "📉",
+    "title": {
+      "en": "NPA",
+      "hi": "NPA"
+    },
+    "definition": {
+      "en": "Non-Performing Asset. A loan that is not being repaid.",
+      "hi": "एक ऋण जो चुकाया नहीं जा रहा है।"
+    }
+  },
+  {
+    "id": "mutual_funds",
+    "icon": "📈",
+    "title": {
+      "en": "Mutual Funds",
+      "hi": "म्यूचुअल फंड"
+    },
+    "definition": {
+      "en": "Investment pool managed by experts.",
+      "hi": "विशेषज्ञों द्वारा प्रबंधित निवेश।"
+    }
+  },
+  {
+    "id": "sip",
+    "icon": "⏱️",
+    "title": {
+      "en": "SIP",
+      "hi": "SIP",
+      "kn": "ಎಸ್‌ಐಪಿ"
+    },
+    "definition": {
+      "en": "Systematic Investment Plan. Invest small amounts regularly.",
+      "hi": "नियमित रूप से छोटी राशि का निवेश।",
+      "kn": "ಪ್ರತಿ ತಿಂಗಳು ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ನಲ್ಲಿ ನಿರ್ದಿಷ್ಟ ಮೊತ್ತದ ಹೂಡಿಕೆ."
+    }
+  },
+  {
+    "id": "overdraft",
+    "icon": "💸",
+    "title": {
+      "en": "Overdraft",
+      "hi": "ओवरड्राफ्ट",
+      "kn": "ಓವರ್‌ಡ್ರಾಫ್ಟ್"
+    },
+    "definition": {
+      "en": "Borrowing money even when your account balance is zero.",
+      "hi": "खाते में बैलेंस जीरो होने पर भी पैसे उधार लेना।",
+      "kn": "ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಹಣವಿಲ್ಲದಿದ್ದರೂ ಬ್ಯಾಂಕ್‌ನಿಂದ ಸಾಲ ಪಡೆಯುವ ಸೌಲಭ್ಯ."
+    }
+  },
+  {
+    "id": "passbook",
+    "icon": "📖",
+    "title": {
+      "en": "Passbook",
+      "hi": "पासबुक",
+      "kn": "ಪಾಸ್‌ಬುಕ್"
+    },
+    "definition": {
+      "en": "Book containing a record of all your bank transactions.",
+      "hi": "आपके सभी बैंक लेनदेन का रिकॉर्ड रखने वाली किताब।",
+      "kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ವಹಿವಾಟುಗಳನ್ನು ದಾಖಲಿಸುವ ಪುಸ್ತಕ."
+    }
+  },
+  {
+    "id": "cheque",
+    "icon": "📄",
+    "title": {
+      "en": "Cheque",
+      "hi": "चेक",
+      "kn": "ಚೆಕ್"
+    },
+    "definition": {
+      "en": "Paper document ordering bank to pay a specific amount.",
+      "hi": "बैंक को एक विशिष्ट राशि का भुगतान करने का आदेश देने वाला कागज।",
+      "kn": "ಖಾತೆಯಿಂದ ಹಣ ಪಾವತಿಸಲು ಬ್ಯಾಂಕ್‌ಗೆ ನೀಡುವ ಲಿಖಿತ ಆದೇಶ."
+    }
+  },
+  {
+    "id": "nominee",
+    "icon": "👨‍👩‍👧",
+    "title": {
+      "en": "Nominee",
+      "hi": "नॉमिनी",
+      "kn": "ನಾಮಿನಿ"
+    },
+    "definition": {
+      "en": "Person who receives your money if something happens to you.",
+      "hi": "वह व्यक्ति जो आपके पैसे प्राप्त करता है यदि आपको कुछ होता है।",
+      "kn": "ನಿಮ್ಮ ನಂತರ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಯ ಹಣವನ್ನು ಪಡೆಯುವ ವ್ಯಕ್ತಿ."
+    }
+  },
+  {
+    "id": "pf",
+    "icon": "💼",
+    "title": {
+      "en": "PF",
+      "hi": "PF"
+    },
+    "definition": {
+      "en": "Provident Fund. Savings scheme for employees' retirement.",
+      "hi": "कर्मचारियों की सेवानिवृत्ति के लिए बचत योजना।"
+    }
+  },
+  {
+    "id": "tds",
+    "icon": "✂️",
+    "title": {
+      "en": "TDS",
+      "hi": "TDS"
+    },
+    "definition": {
+      "en": "Tax Deducted at Source on your income.",
+      "hi": "आपकी आय पर स्रोत पर काटा गया कर।"
+    }
+  },
+  {
+    "id": "pan",
+    "icon": "🪪",
+    "title": {
+      "en": "PAN",
+      "hi": "PAN",
+      "kn": "ಪ್ಯಾನ್"
+    },
+    "definition": {
+      "en": "Permanent Account Number for tax identity.",
+      "hi": "कर पहचान के लिए स्थायी खाता संख्या।",
+      "kn": "ತೆರಿಗೆ ಗುರುತಿಸುವಿಕೆಗಾಗಿ ಶಾಶ್ವತ ಖಾತೆ ಸಂಖ್ಯೆ."
+    }
+  },
+  {
+    "id": "collateral",
+    "icon": "🏠",
+    "title": {
+      "en": "Collateral",
+      "hi": "कोलैटरल",
+      "kn": "ಅಡಮಾನ"
+    },
+    "definition": {
+      "en": "Property or asset pledged to a bank to get a loan.",
+      "hi": "लोन प्राप्त करने के लिए बैंक के पास गिरवी रखी गई संपत्ति।",
+      "kn": "ಸಾಲ ಪಡೆಯಲು ಬ್ಯಾಂಕ್‌ಗೆ ಅಡವಿಡುವ ಆಸ್ತಿ ಅಥವಾ ಒಡವೆ."
+    }
+  },
+  {
+    "id": "net_banking",
+    "icon": "💻",
+    "title": {
+      "en": "Net Banking",
+      "hi": "नेट बैंकिंग",
+      "kn": "ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್"
+    },
+    "definition": {
+      "en": "Using the internet to do your banking from a computer.",
+      "hi": "कंप्यूटर से अपनी बैंकिंग करने के लिए इंटरनेट का उपयोग करना।",
+      "kn": "ಕಂಪ್ಯೂಟರ್ ಮೂಲಕ ಇಂಟರ್ನೆಟ್ ಬಳಸಿ ಬ್ಯಾಂಕಿಂಗ್ ಮಾಡುವುದು."
+    }
+  },
+  {
+    "id": "mobile_banking",
+    "icon": "📱",
+    "title": {
+      "en": "Mobile Banking",
+      "hi": "मोबाइल बैंकिंग",
+      "kn": "ಮೊಬೈಲ್ ಬ್ಯಾಂಕಿಂಗ್"
+    },
+    "definition": {
+      "en": "Banking services accessed directly from your mobile phone app.",
+      "hi": "सीधे आपके मोबाइल फोन ऐप से उपयोग की जाने वाली बैंकिंग सेवाएं।",
+      "kn": "ಮೊಬೈಲ್ ಆಪ್ ಮೂಲಕ ನೇರವಾಗಿ ಬ್ಯಾಂಕಿಂಗ್ ಸೇವೆಗಳ ಬಳಕೆ."
+    }
+  },
+  {
+    "id": "nach",
+    "icon": "⚙️",
+    "title": {
+      "en": "NACH / Auto Debit",
+      "hi": "ऑटो डेबिट",
+      "kn": "ಆಟೋ ಡೆಬಿಟ್"
+    },
+    "definition": {
+      "en": "Automatic deduction of money for EMIs or bills every month.",
+      "hi": "हर महीने EMI या बिलों के लिए पैसे की स्वचालित कटौती।",
+      "kn": "ಇಎಂಐ ಅಥವಾ ಬಿಲ್‌ಗಳಿಗಾಗಿ ಪ್ರತಿ ತಿಂಗಳು ಹಣದ ಸ್ವಯಂಚಾಲಿತ ಕಡಿತ."
+    }
+  },
+  {
+    "id": "ussd",
+    "icon": "📞",
+    "title": {
+      "en": "USSD Banking",
+      "hi": "USSD बैंकिंग",
+      "kn": "ಯುಎಸ್‌ಎಸ್‌ಡಿ"
+    },
+    "definition": {
+      "en": "Dialing *99# to do banking without an internet connection.",
+      "hi": "बिना इंटरनेट के बैंकिंग करने के लिए *99# डायल करना।",
+      "kn": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಬ್ಯಾಂಕಿಂಗ್ ಮಾಡಲು *99# ಡಯಲ್ ಮಾಡುವುದು."
+    }
+  }
+]

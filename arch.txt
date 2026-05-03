@@ -1,0 +1,1824 @@
+TrustBank AI  |  Architecture & Team Playbook      v1.0 · May 2025
+
+
+
+ARCHITECTURE & TEAM PLAYBOOK
+
+TrustBank AI
+
+Built with Antigravity  ·  Zero Paid APIs  ·  4-Member Team
+
+
+
+
+
+Phase 1
+
+Foundation & Voice
+
+Phase 2
+
+Knowledge & Language
+
+Phase 3
+
+Safety & Intelligence
+
+Phase 4
+
+UX, Trust & Infra
+
+
+
+1. Technology Stack (100% Free)
+
+Frontend Framework
+
+React 18 + Vite — fast dev server, PWA-ready build
+
+Styling
+
+Tailwind CSS (CDN) — utility-first, no build step needed
+
+Backend
+
+Python 3.11 + Flask — lightweight REST API
+
+Database
+
+SQLite3 (built into Python) + JSON flat files
+
+Voice Input
+
+Web Speech API — SpeechRecognition (browser-native, free)
+
+Voice Output
+
+Web Speech API — SpeechSynthesis (browser-native, free)
+
+Offline / PWA
+
+Service Worker + Cache API — full offline support
+
+Biometrics
+
+Android BiometricPrompt API / simulated for demo
+
+Network Detection
+
+navigator.connection (Network Information API)
+
+AI Logic
+
+Rule-based engine + decision trees — zero LLM API calls
+
+Videos
+
+Local MP4 / WebM files — self-recorded, no CDN
+
+Dev Tooling
+
+Git + GitHub, VS Code, Postman
+
+Deployment
+
+GitHub Pages (frontend) + Render.com free tier (backend)
+
+
+
+What We Are NOT Using
+
+❌  OpenAI / Gemini / Claude API — replaced by rule-based engine + prompt templates
+
+❌  Google Cloud Speech / AWS Transcribe — replaced by browser SpeechRecognition API
+
+❌  Firebase / Supabase — replaced by SQLite + local JSON files
+
+❌  Any paid OCR, fraud detection, or translation API
+
+
+
+
+
+
+
+
+2. Codebase Architecture & Folder Structure
+
+Every phase maps to a clearly bounded folder. Members can work in parallel without merge conflicts.
+
+
+
+trustbank-ai/
+
+├── frontend/                        ← React PWA (Phase 1 bootstraps, all phases contribute)
+
+│   ├── public/
+
+│   │   ├── sw.js                    ← Service Worker (Phase 4)
+
+│   │   └── videos/                  ← Local MP4 tutorial files (Phase 2)
+
+│   ├── src/
+
+│   │   ├── main.jsx                 ← App entry point (Phase 1)
+
+│   │   ├── App.jsx                  ← Router + layout shell (Phase 1)
+
+│   │   │
+
+│   │   ├── pages/                   ← Full-screen route views
+
+│   │   │   ├── Onboarding.jsx       ← Language + user type select (Phase 1)
+
+│   │   │   ├── Home.jsx             ← Dashboard (Phase 4 owns final layout)
+
+│   │   │   ├── VoiceAssistant.jsx   ← Voice interaction screen (Phase 1)
+
+│   │   │   ├── Learn.jsx            ← Banking guide + glossary (Phase 2)
+
+│   │   │   ├── KYC.jsx              ← KYC decision tree (Phase 2)
+
+│   │   │   ├── ScamCheck.jsx        ← Scam detection UI (Phase 3)
+
+│   │   │   ├── Transactions.jsx     ← Transaction explainer (Phase 3)
+
+│   │   │   ├── Emergency.jsx        ← Emergency help (Phase 3)
+
+│   │   │   └── TrustShield.jsx      ← Trust shield screen (Phase 4)
+
+│   │   │
+
+│   │   ├── components/              ← Reusable UI components
+
+│   │   │   ├── VoiceButton.jsx      ← Mic button + animation (Phase 1)
+
+│   │   │   ├── LanguageSelector.jsx ← Flag grid picker (Phase 1)
+
+│   │   │   ├── PersonaCard.jsx      ← User type card (Phase 1)
+
+│   │   │   ├── GlossaryCard.jsx     ← Term definition card (Phase 2)
+
+│   │   │   ├── DecisionNode.jsx     ← KYC tree node (Phase 2)
+
+│   │   │   ├── ScamAlert.jsx        ← Red alert overlay (Phase 3)
+
+│   │   │   ├── ConfidenceMsg.jsx    ← Reassurance banner (Phase 3)
+
+│   │   │   ├── TrustBadge.jsx       ← Always-visible trust badge (Phase 4)
+
+│   │   │   ├── OfflineBanner.jsx    ← Network status bar (Phase 4)
+
+│   │   │   └── EmergencyFAB.jsx     ← Floating emergency button (Phase 3/4)
+
+│   │   │
+
+│   │   ├── hooks/                   ← Custom React hooks
+
+│   │   │   ├── useSpeech.js         ← SpeechRecognition wrapper (Phase 1)
+
+│   │   │   ├── useTTS.js            ← SpeechSynthesis wrapper (Phase 1)
+
+│   │   │   ├── useLanguage.js       ← Active language + t() translate fn (Phase 1)
+
+│   │   │   ├── useNetwork.js        ← Online/offline + bandwidth detect (Phase 4)
+
+│   │   │   └── useBiometric.js      ← Simulated biometric hook (Phase 4)
+
+│   │   │
+
+│   │   ├── data/                    ← All static data (JSON) — Phase 2 owns
+
+│   │   │   ├── languages/
+
+│   │   │   │   ├── en.json          ← English strings
+
+│   │   │   │   ├── hi.json          ← Hindi strings
+
+│   │   │   │   ├── kn.json          ← Kannada strings
+
+│   │   │   │   ├── te.json          ← Telugu strings
+
+│   │   │   │   └── ur.json          ← Urdu strings
+
+│   │   │   ├── glossary.json        ← 25+ banking terms with multilang
+
+│   │   │   ├── kyc-tree.json        ← KYC decision tree graph
+
+│   │   │   ├── scam-rules.json      ← Scam keyword + rule definitions
+
+│   │   │   ├── tx-templates.json    ← Transaction explanation templates
+
+│   │   │   └── emergency.json       ← Helpline numbers + action steps
+
+│   │   │
+
+│   │   ├── engine/                  ← Client-side logic engines
+
+│   │   │   ├── scamEngine.js        ← Keyword rule matcher (Phase 3)
+
+│   │   │   ├── txExplainer.js       ← SMS → plain English (Phase 3)
+
+│   │   │   ├── voiceRouter.js       ← Voice cmd → feature mapping (Phase 1)
+
+│   │   │   └── kycRunner.js         ← Decision tree traversal (Phase 2)
+
+│   │   │
+
+│   │   └── styles/
+
+│   │       └── globals.css          ← Base styles + CSS variables
+
+│   │
+
+│   ├── vite.config.js
+
+│   └── package.json
+
+│
+
+├── backend/                         ← Flask API (Phase 1 scaffolds)
+
+│   ├── app.py                       ← Flask entry + route registration
+
+│   ├── routes/
+
+│   │   ├── scam.py                  ← POST /api/scam-check (Phase 3)
+
+│   │   ├── explain.py               ← POST /api/explain-tx (Phase 3)
+
+│   │   └── kyc.py                   ← GET /api/kyc-step (Phase 2)
+
+│   ├── engine/
+
+│   │   ├── scam_engine.py           ← Server-side scam rule engine (Phase 3)
+
+│   │   └── tx_engine.py             ← Transaction template mapper (Phase 3)
+
+│   ├── data/
+
+│   │   ├── scam_rules.json          ← Mirrors frontend rules (Phase 3)
+
+│   │   └── tx_templates.json        ← Mirrors frontend templates (Phase 3)
+
+│   ├── db.py                        ← SQLite init + helpers (Phase 1)
+
+│   └── requirements.txt
+
+│
+
+├── shared/                          ← Cross-team contracts
+
+│   ├── INTERFACE.md                 ← API contracts all phases must follow
+
+│   └── MOCK_DATA.md                 ← Sample inputs for testing each module
+
+│
+
+└── README.md                        ← Setup guide + how to run locally
+
+
+
+3. Interface Contracts (Phase Boundaries)
+
+These contracts are agreed upfront. Each phase codes to these interfaces. Changing a contract requires a team sync.
+
+
+
+3.1  useLanguage Hook — Phase 1 exports, all phases consume
+
+// Returns:
+
+{ lang, setLang, t }
+
+
+
+// t(key) looks up translations/[lang].json
+
+// Example: t('home.welcome') → 'नमस्ते, TrustBank AI में आपका स्वागत है'
+
+
+
+// All phases use t() for ALL user-visible strings — never hardcode English
+
+
+
+3.2  useSpeech Hook — Phase 1 exports, Phases 2,3 consume
+
+// Returns:
+
+{ transcript, listening, startListening, stopListening, resetTranscript }
+
+
+
+// Phase 2 and 3 call startListening() to capture user input
+
+// transcript is updated in real-time as user speaks
+
+
+
+3.3  scamEngine.js — Phase 3 exports
+
+// Input:
+
+checkScam(text: string) → { isScam: boolean, severity: 'CRITICAL'|'HIGH'|'MEDIUM', ruleId: string, message: string }
+
+
+
+// Phase 4 home screen uses this for the quick-check floating button
+
+
+
+3.4  Backend API endpoints — Phase 1 scaffolds, Phase 3 fills
+
+POST /api/scam-check   body: { text: string }
+
+                       → { isScam, severity, message }
+
+
+
+POST /api/explain-tx   body: { smsText: string, lang: string }
+
+                       → { summary, status, nextSteps }
+
+
+
+GET  /api/kyc-step     query: ?nodeId=root&lang=hi
+
+                       → { question, options: [{label, nextId}], isFinal }
+
+
+
+
+
+
+4. Phase Breakdown & Member Assignments
+
+Each phase is fully independent. If tokens run out mid-phase, switch account and paste the corresponding prompt — all context is self-contained.
+
+
+
+PHASE 1  ·  MEMBER 1 — FOUNDATION & VOICE
+
+Tech Lead · Sets up the entire project skeleton, routing, voice engine, and onboarding
+
+📦 Owns / Builds
+
+✅ Project setup: Vite + React + Tailwind + Flask + SQLite
+
+✅ GitHub repo structure (all folders, empty files with comments)
+
+✅ Smart Onboarding screens (language grid + persona cards)
+
+✅ useSpeech.js — SpeechRecognition wrapper hook
+
+✅ useTTS.js — SpeechSynthesis TTS hook
+
+✅ useLanguage.js — language context + t() translation function
+
+✅ voiceRouter.js — maps voice commands to app routes/actions
+
+✅ VoiceAssistant.jsx page — full voice interaction screen
+
+✅ VoiceButton.jsx — animated mic component
+
+✅ Flask app.py scaffold + db.py + all empty route files
+
+✅ README.md — local setup instructions for all members
+
+✅ shared/INTERFACE.md — API contracts
+
+🔗 Depends On
+
+None — this is the first phase. Pure greenfield.
+
+📤 Output Contract
+
+useLanguage, useSpeech, useTTS hooks ready to import
+
+React Router v6 routes defined for all pages (even if pages are stubs)
+
+Flask API running on localhost:5000 with /health endpoint
+
+shared/INTERFACE.md written and committed
+
+
+
+🤖  ANTIGRAVITY PROMPT — PHASE 1
+
+You are building TrustBank AI — an AI banking assistant for low-digital-literacy users in India.
+
+Tech stack: React 18 + Vite + Tailwind CSS (frontend), Python Flask + SQLite (backend). NO paid APIs.
+
+ 
+
+BUILD PHASE 1: Foundation, Onboarding & Voice Engine
+
+ 
+
+Create the following, all production-quality:
+
+ 
+
+1. PROJECT STRUCTURE
+
+   - Initialize Vite React project in /frontend
+
+   - Initialize Flask app in /backend with app.py, db.py, requirements.txt
+
+   - Create ALL folders from this structure (even if files are empty stubs with a comment):
+
+     frontend/src/{pages,components,hooks,data,engine,styles}
+
+     backend/{routes,engine,data}
+
+     shared/
+
+ 
+
+2. ONBOARDING FLOW (frontend/src/pages/Onboarding.jsx)
+
+   - Screen 1: Language picker — grid of flag emojis + language name in native script
+
+     Languages: English, हिन्दी, ಕನ್ನಡ, తెలుగు, اردو
+
+   - Screen 2: User type picker — 4 large illustrated cards:
+
+     Beginner 🌱, Elderly 👴, Farmer 🌾, Student 🎓
+
+   - Persist selection to localStorage as { lang, userType }
+
+   - On complete → navigate to /home
+
+ 
+
+3. LANGUAGE SYSTEM
+
+   - frontend/src/hooks/useLanguage.js — Context + hook
+
+     exports: { lang, setLang, t(key) }
+
+     t(key) reads from frontend/src/data/languages/{lang}.json
+
+   - Create frontend/src/data/languages/en.json with keys for every UI string:
+
+     onboarding.title, onboarding.pickLang, onboarding.pickType,
+
+     home.welcome, home.voicePrompt, voice.listening, voice.tapToSpeak,
+
+     scam.alertTitle, scam.safe, emergency.title, trust.title, kyc.title
+
+   - Create hi.json, kn.json, te.json, ur.json with the same keys in the correct language
+
+ 
+
+4. VOICE ENGINE
+
+   - frontend/src/hooks/useSpeech.js
+
+     Wraps window.SpeechRecognition with continuous:false, interimResults:true
+
+     exports: { transcript, interimTranscript, listening, startListening, stopListening, resetTranscript }
+
+     Handles browser fallback gracefully (show text input if unsupported)
+
+   - frontend/src/hooks/useTTS.js
+
+     Wraps window.speechSynthesis — speak(text, lang) function
+
+     Picks correct voice for lang code (e.g. 'hi-IN', 'kn-IN', 'te-IN')
+
+     exports: { speak, cancel, speaking }
+
+   - frontend/src/engine/voiceRouter.js
+
+     Takes transcript string, returns { action, params }
+
+     Map these commands (in English + Hindi at minimum):
+
+       "check balance" → { action: 'LEARN', params: { topic: 'balance' } }
+
+       "send money" / "paisa bhejo" → { action: 'LEARN', params: { topic: 'upi' } }
+
+       "what is FD" / "FD kya hai" → { action: 'LEARN', params: { topic: 'fd' } }
+
+       "scam" / "fraud" → { action: 'SCAM_CHECK' }
+
+       "emergency" / "help" → { action: 'EMERGENCY' }
+
+   - frontend/src/pages/VoiceAssistant.jsx
+
+     Full-screen voice screen with: pulsing mic animation when listening,
+
+     transcript shown live, TTS reads the response, cards for suggested actions
+
+ 
+
+5. FLASK BACKEND SCAFFOLD
+
+   - backend/app.py: register blueprints for scam, explain, kyc routes (stubs returning 501)
+
+   - backend/db.py: SQLite init — create tables: user_prefs(id, lang, user_type, created_at)
+
+   - backend/routes/scam.py: stub POST /api/scam-check returning {"status": "not implemented"}
+
+   - backend/routes/explain.py: stub POST /api/explain-tx
+
+   - backend/routes/kyc.py: stub GET /api/kyc-step
+
+   - Add CORS headers for localhost:5173
+
+ 
+
+6. SHARED CONTRACTS (shared/INTERFACE.md)
+
+   Document: useLanguage API, useSpeech API, useTTS API, voiceRouter API,
+
+   all 3 Flask endpoints with request/response shapes
+
+ 
+
+7. README.md at root — setup in < 5 commands for each member
+
+ 
+
+Make all components mobile-first (375px), large touch targets (≥48px), clean accessible design.
+
+
+
+
+
+PHASE 2  ·  MEMBER 2 — KNOWLEDGE & LANGUAGE
+
+Content Engineer · Builds all educational content, multilingual data, KYC flows, and tutorials
+
+📦 Owns / Builds
+
+✅ All 5 language JSON packs (en, hi, kn, te, ur) — complete strings
+
+✅ glossary.json — 25+ banking terms with multi-language definitions
+
+✅ Learn.jsx page — Banking guide with topic cards + voice integration
+
+✅ GlossaryCard.jsx — term card with audio pronunciation + example
+
+✅ kyc-tree.json — full KYC decision tree (PAN, Aadhaar, Video KYC)
+
+✅ KYC.jsx page + DecisionNode.jsx component
+
+✅ kycRunner.js — decision tree traversal engine
+
+✅ Tutorial video stubs (public/videos/) + VideoPlayer.jsx
+
+✅ backend/routes/kyc.py — GET /api/kyc-step endpoint
+
+🔗 Depends On
+
+Phase 1 complete: useLanguage hook, useSpeech, useTTS, routing all ready
+
+Import useLanguage from ../hooks/useLanguage for all strings
+
+Import useTTS from ../hooks/useTTS to speak content aloud
+
+📤 Output Contract
+
+glossary.json exportable and importable by Phase 3 (ScamCheck) and Phase 4 (Home search)
+
+/api/kyc-step endpoint running and tested
+
+All language JSON files complete — Phase 3 and 4 add their own keys to them
+
+
+
+🤖  ANTIGRAVITY PROMPT — PHASE 2
+
+You are building TrustBank AI — an AI banking assistant for low-digital-literacy Indian users.
+
+The project uses React 18 + Vite + Tailwind CSS (frontend) and Flask + SQLite (backend).
+
+Phase 1 is COMPLETE. The following hooks are ready to import:
+
+  import { useLanguage } from '../hooks/useLanguage'  → { lang, t }
+
+  import { useTTS } from '../hooks/useTTS'             → { speak }
+
+  import { useSpeech } from '../hooks/useSpeech'       → { transcript, startListening }
+
+React Router v6 is set up. Routes exist for /learn, /kyc, /voice.
+
+ 
+
+BUILD PHASE 2: Knowledge Base, Language System & KYC
+
+ 
+
+1. LANGUAGE JSON PACKS (frontend/src/data/languages/)
+
+   Complete ALL 5 files: en.json, hi.json, kn.json, te.json, ur.json
+
+   Add keys for Phase 2 screens: learn.title, learn.search, learn.topics,
+
+   kyc.title, kyc.pan, kyc.aadhaar, kyc.upload, kyc.videkyc,
+
+   glossary.title, glossary.listen, tutorial.title, tutorial.watch
+
+ 
+
+2. BANKING GLOSSARY (frontend/src/data/glossary.json)
+
+   25+ terms. Each term structure:
+
+   {
+
+     "id": "upi",
+
+     "icon": "💸",
+
+     "title": { "en": "UPI", "hi": "UPI", "kn": "UPI", "te": "UPI", "ur": "UPI" },
+
+     "definition": { "en": "...", "hi": "...", "kn": "...", "te": "...", "ur": "..." },
+
+     "example": { "en": "...", "hi": "...", "kn": "...", "te": "...", "ur": "..." },
+
+     "tip": { "en": "...", ... },
+
+     "related": ["neft", "imps"]
+
+   }
+
+   Include: upi, neft, rtgs, imps, fd, rd, emi, kyc, pan, aadhaar, ifsc,
+
+   credit_score, debit_card, credit_card, net_banking, mobile_banking,
+
+   atm, cheque, nach, cibil, loan, collateral, nominee, overdraft, ussd
+
+ 
+
+3. LEARN PAGE (frontend/src/pages/Learn.jsx)
+
+   - Topic grid: large cards for UPI, FD, EMI, KYC, Savings, Loans
+
+   - Voice search: user speaks topic name → auto-opens that topic
+
+   - Each topic expands to show definition + example + TTS read-aloud button
+
+   - Bottom section: Glossary A-Z list using GlossaryCard.jsx
+
+   - Works fully offline (data is local JSON)
+
+ 
+
+4. GLOSSARYCARD COMPONENT (frontend/src/components/GlossaryCard.jsx)
+
+   - Term title (large, bold) + icon
+
+   - Definition in current language
+
+   - Example scenario (highlighted box)
+
+   - 🔊 "Listen" button → calls speak(definition, lang)
+
+   - Expandable tip section
+
+ 
+
+5. KYC DECISION TREE DATA (frontend/src/data/kyc-tree.json)
+
+   Build a complete tree. Structure per node:
+
+   {
+
+     "id": "root",
+
+     "question": { "en": "What do you need help with?", "hi": "..." },
+
+     "options": [
+
+       { "label": { "en": "Link PAN card", "hi": "..." }, "nextId": "pan_start" },
+
+       { "label": { "en": "Link Aadhaar", "hi": "..." }, "nextId": "aadhaar_start" }
+
+     ]
+
+   }
+
+   Build complete paths for: PAN linking, Aadhaar linking, Document upload, Video KYC
+
+   Terminal nodes have: isFinal:true, instructions:[...], helplineNumber
+
+ 
+
+6. KYC ENGINE (frontend/src/engine/kycRunner.js)
+
+   - getNode(nodeId) → reads kyc-tree.json, returns the node
+
+   - getCurrentPath() → returns array of nodeIds visited so far (for breadcrumb)
+
+ 
+
+7. KYC PAGE (frontend/src/pages/KYC.jsx) + DecisionNode.jsx component
+
+   - Shows current question with large option buttons
+
+   - Voice support: user can say option number or keyword → auto-selects
+
+   - Progress breadcrumb at top
+
+   - TTS reads question aloud on load
+
+   - Final nodes show step-by-step instructions with checkboxes
+
+ 
+
+8. TUTORIAL VIDEO SECTION (in Learn.jsx or separate Tutorials.jsx)
+
+   - Video cards with thumbnail placeholder + title + duration
+
+   - Topics: Send Money via UPI, Set UPI PIN, Check Balance, Avoid Scams, Complete KYC
+
+   - Video player modal using <video> HTML5 element pointing to public/videos/{id}.mp4
+
+   - If video unavailable offline: show text transcript instead
+
+ 
+
+9. BACKEND: backend/routes/kyc.py
+
+   GET /api/kyc-step?nodeId=root&lang=hi
+
+   Reads kyc-tree.json, returns the node in the requested language
+
+   Handles unknown nodeId with 404
+
+ 
+
+Make all UI mobile-first, large text (≥18px), high contrast, voice-navigable.
+
+Use t() from useLanguage for every string displayed to the user.
+
+
+
+
+
+PHASE 3  ·  MEMBER 3 — SAFETY & INTELLIGENCE
+
+Logic Engineer · Builds all detection, explanation, and emergency systems
+
+📦 Owns / Builds
+
+✅ frontend/src/data/scam-rules.json — complete rule set
+
+✅ frontend/src/engine/scamEngine.js — keyword rule matcher
+
+✅ ScamCheck.jsx page — scam input + analysis + alert UI
+
+✅ ScamAlert.jsx — full-screen red alert overlay component
+
+✅ frontend/src/data/tx-templates.json — SMS pattern templates
+
+✅ frontend/src/engine/txExplainer.js — SMS → plain language
+
+✅ Transactions.jsx page — paste SMS, get explanation
+
+✅ frontend/src/data/emergency.json — helplines + action flows
+
+✅ Emergency.jsx page + EmergencyFAB.jsx component
+
+✅ ConfidenceMsg.jsx — reassurance message banner
+
+✅ backend/routes/scam.py + backend/routes/explain.py
+
+🔗 Depends On
+
+Phase 1 complete: routing, useTTS, useSpeech, useLanguage ready
+
+Phase 2 language JSON files exist — add your string keys to them
+
+Flask app.py already imports your route blueprints as stubs
+
+📤 Output Contract
+
+scamEngine.js exported as ES module — Phase 4 uses it in the floating home button
+
+/api/scam-check and /api/explain-tx endpoints live and tested
+
+EmergencyFAB.jsx ready for Phase 4 to embed in Home layout
+
+ConfidenceMsg.jsx used by Phase 4 on the Home dashboard
+
+
+
+🤖  ANTIGRAVITY PROMPT — PHASE 3
+
+You are building TrustBank AI — an AI banking assistant for low-digital-literacy Indian users.
+
+React 18 + Vite + Tailwind CSS frontend, Flask + SQLite backend. No paid APIs.
+
+Phase 1 and 2 are COMPLETE. Available to import:
+
+  useLanguage → { lang, t }       useTTS → { speak }       useSpeech → { transcript, startListening }
+
+Routes /scam-check, /transactions, /emergency already exist as stub pages.
+
+ 
+
+BUILD PHASE 3: Scam Detection, Transaction Explainer & Emergency Help
+
+ 
+
+1. SCAM RULES DATA (frontend/src/data/scam-rules.json)
+
+   Comprehensive rule set. Structure:
+
+   [
+
+     {
+
+       "id": "otp_share",
+
+       "keywords": ["share otp", "otp share", "otp batao", "otp bhejo", "send otp"],
+
+       "severity": "CRITICAL",
+
+       "category": "OTP Fraud",
+
+       "message": { "en": "DANGER! Banks NEVER ask for your OTP. This is a scam!", "hi": "...", "kn": "...", "te": "...", "ur": "..." },
+
+       "action": "RED_SCREEN",
+
+       "tip": { "en": "Hang up immediately. Call your bank's official number.", "hi": "..." }
+
+     }
+
+   ]
+
+   Cover ALL these patterns (minimum 20 rules):
+
+   - OTP sharing requests (multiple phrasings, all 5 languages)
+
+   - Remote access requests (AnyDesk, TeamViewer, screen share)
+
+   - Fake prize / lottery won messages
+
+   - UPI collect request from strangers
+
+   - Fake refund / cashback links
+
+   - Aadhaar/PAN update urgency scams
+
+   - Fake RBI / bank official calls
+
+   - "Your account will be blocked" threats
+
+   - Suspicious shortened URLs (bit.ly, tinyurl patterns)
+
+   - Request to install unknown apps
+
+ 
+
+2. SCAM ENGINE (frontend/src/engine/scamEngine.js)
+
+   export function checkScam(text) {
+
+     // normalize: lowercase, remove punctuation
+
+     // check all rules in scam-rules.json
+
+     // return: { isScam, severity, ruleId, category, message, tip, confidence }
+
+   }
+
+   export function getScamEducation(category) {
+
+     // return educational content about that scam type
+
+   }
+
+   Handle multilingual keywords. CRITICAL severity overrides lower ones if multiple match.
+
+ 
+
+3. SCAM CHECK PAGE (frontend/src/pages/ScamCheck.jsx)
+
+   - Input area: paste SMS text OR speak it (useSpeech) OR type manually
+
+   - "Check Now" button → runs checkScam()
+
+   - If SCAM:
+
+     → Render ScamAlert.jsx overlay
+
+     → TTS speaks the warning in user's language
+
+   - If SAFE:
+
+     → Green success card with reassurance message
+
+     → TTS: "This seems safe. But always stay alert."
+
+   - Below: 3 scam education cards (rotating tips)
+
+ 
+
+4. SCAM ALERT COMPONENT (frontend/src/components/ScamAlert.jsx)
+
+   - Full-screen red overlay (rgba background)
+
+   - Large ⚠️ icon + pulsing animation
+
+   - Warning message in large text (user's language)
+
+   - Severity badge (CRITICAL / HIGH / MEDIUM)
+
+   - Tip on what to do
+
+   - Action buttons: "Block Number", "Report Fraud" (links to cybercrime.gov.in), "Learn More", "I'm Safe Now"
+
+   - TTS auto-reads warning on mount
+
+ 
+
+5. TRANSACTION TEMPLATES (frontend/src/data/tx-templates.json)
+
+   Pattern-match templates for common Indian bank SMS formats:
+
+   [
+
+     {
+
+       "id": "debit_success",
+
+       "patterns": ["debited", "deducted", "withdrawn"],
+
+       "status": "SUCCESS",
+
+       "template": { "en": "₹{amount} was successfully sent from your account ending {last4}. Transaction ID: {txnId}.", "hi": "..." }
+
+     }
+
+   ]
+
+   Cover: debit success, credit success, failed transaction, pending, UPI sent, UPI received,
+
+   EMI deducted, ATM withdrawal, bank charge, refund credited, low balance alert
+
+ 
+
+6. TX EXPLAINER ENGINE (frontend/src/engine/txExplainer.js)
+
+   export function explainTransaction(smsText, lang) {
+
+     // extract: amount, account last 4, txn id, merchant name, date
+
+     // match to template
+
+     // fill template variables
+
+     // return: { summary, status, amount, nextSteps, rawSms }
+
+   }
+
+ 
+
+7. TRANSACTIONS PAGE (frontend/src/pages/Transactions.jsx)
+
+   - Input: paste SMS text (large textarea) OR speak it
+
+   - "Explain This" button
+
+   - Result card: plain-language explanation + status icon + next steps
+
+   - History: last 5 explanations (localStorage, no server needed)
+
+   - Works fully offline
+
+ 
+
+8. EMERGENCY DATA (frontend/src/data/emergency.json)
+
+   {
+
+     "scenarios": [
+
+       {
+
+         "id": "card_blocked",
+
+         "icon": "💳",
+
+         "title": { "en": "My card is blocked", "hi": "...", ... },
+
+         "steps": [{ "en": "Call 1800-XXX-XXXX (HDFC 24/7 helpline)", ... }, ...],
+
+         "helplines": { "sbi": "1800-11-2211", "hdfc": "1800-202-6161", "icici": "1800-102-4242", "rbi": "14440" }
+
+       }
+
+     ]
+
+   }
+
+   Cover: Card Blocked, Unauthorized Debit, Fraud Call, UPI Fraud, ATM Swallowed Card,
+
+   Account Frozen, Net Banking Hacked, Lost Cheque Book
+
+ 
+
+9. EMERGENCY PAGE (frontend/src/pages/Emergency.jsx)
+
+   - Large panic buttons for each scenario
+
+   - On tap: full-screen overlay with step-by-step instructions
+
+   - Helpline numbers with one-tap call (tel: link)
+
+   - TTS reads steps aloud
+
+   - Works fully offline
+
+ 
+
+10. EMERGENCY FAB (frontend/src/components/EmergencyFAB.jsx)
+
+    - Floating red SOS button visible on ALL pages (fixed position)
+
+    - Navigates to /emergency
+
+ 
+
+11. CONFIDENCE LAYER (frontend/src/components/ConfidenceMsg.jsx)
+
+    - Props: { type: 'safe' | 'processing' | 'verified' | 'custom', message?: string }
+
+    - Renders a calming message with appropriate icon and colour
+
+    - 'safe' → "✅ You are safe. Your money is secure."
+
+    - 'processing' → "⏳ This is normal. Transactions take up to 30 minutes."
+
+    - 'verified' → "🔒 Verified. This is a legitimate process."
+
+    - TTS reads message on mount (soft, calm voice)
+
+    - Used throughout the app wherever a user might feel anxious
+
+ 
+
+12. BACKEND ROUTES
+
+    backend/routes/scam.py — POST /api/scam-check
+
+      body: { text: str, lang: str }
+
+      runs server-side scam_engine.py (mirrors JS logic)
+
+      returns: { isScam, severity, category, message, tip }
+
+ 
+
+    backend/routes/explain.py — POST /api/explain-tx
+
+      body: { smsText: str, lang: str }
+
+      runs tx_engine.py
+
+      returns: { summary, status, amount, nextSteps }
+
+ 
+
+Add all new UI strings to frontend/src/data/languages/{en,hi,kn,te,ur}.json.
+
+All components mobile-first, voice-navigable, min 18px text, high contrast.
+
+
+
+
+
+PHASE 4  ·  MEMBER 4 — UX, TRUST & INFRASTRUCTURE
+
+UX Lead · Integrates everything, builds trust features, offline mode, and final polish
+
+📦 Owns / Builds
+
+✅ Home.jsx — unified dashboard with all features accessible
+
+✅ TrustShield.jsx page + TrustBadge.jsx component
+
+✅ OfflineBanner.jsx — network status indicator
+
+✅ useNetwork.js hook — online/offline + bandwidth detection
+
+✅ useBiometric.js hook — simulated biometric auth
+
+✅ public/sw.js — Service Worker for full offline caching
+
+✅ Low-bandwidth mode (text-only UI toggle)
+
+✅ Accessibility audit + fixes (WCAG AA)
+
+✅ Loading states, error boundaries, empty states
+
+✅ Final animation polish + transition effects
+
+✅ Demo script preparation
+
+🔗 Depends On
+
+Phase 1 complete: routing, hooks, onboarding ready
+
+Phase 2 complete: Learn, KYC, Glossary pages ready
+
+Phase 3 complete: ScamCheck, Transactions, Emergency, EmergencyFAB, ConfidenceMsg ready
+
+Import EmergencyFAB from ../components/EmergencyFAB
+
+Import ConfidenceMsg from ../components/ConfidenceMsg
+
+Import scamEngine from ../engine/scamEngine for quick home check
+
+📤 Output Contract
+
+Final integrated app deployable on GitHub Pages + Render
+
+All pages connected and working end-to-end
+
+Offline mode verified — works without internet
+
+Demo ready — smooth flow from onboarding to voice to scam check
+
+
+
+🤖  ANTIGRAVITY PROMPT — PHASE 4
+
+You are building TrustBank AI — an AI banking assistant for low-digital-literacy Indian users.
+
+React 18 + Vite + Tailwind CSS frontend, Flask + SQLite backend. No paid APIs.
+
+ALL PHASES 1, 2, AND 3 ARE COMPLETE. The following are ready:
+
+  Pages: Onboarding, VoiceAssistant, Learn, KYC, ScamCheck, Transactions, Emergency
+
+  Hooks: useLanguage, useSpeech, useTTS
+
+  Components: ScamAlert, GlossaryCard, DecisionNode, EmergencyFAB, ConfidenceMsg
+
+  Engine: scamEngine, txExplainer, kycRunner, voiceRouter
+
+ 
+
+BUILD PHASE 4: Home Dashboard, Trust Shield, Offline Mode & Final Integration
+
+ 
+
+1. HOME DASHBOARD (frontend/src/pages/Home.jsx)
+
+   This is the main screen users land on after onboarding.
+
+   Design requirements:
+
+   - Header: "TrustBank AI" logo + Trust Badge (TrustBadge component) + language flag
+
+   - Hero section: Large animated mic button → navigates to /voice
+
+     Subtitle: t('home.voicePrompt') in large, readable text
+
+   - Quick action grid (2×3): Voice Help, Learn Banking, Check Scam, My Transactions, KYC Help, Emergency
+
+     Each card: large icon + label in user's language + accessible touch target
+
+   - Today's Tip: rotating scam awareness tip (from scam-rules.json education content)
+
+   - Confidence message strip at bottom (ConfidenceMsg component, type='safe')
+
+   - EmergencyFAB always visible
+
+   - OfflineBanner at very top when offline
+
+ 
+
+2. TRUST BADGE (frontend/src/components/TrustBadge.jsx)
+
+   Small always-visible badge on home screen header.
+
+   Shows: 🔒 "Safe & Secure" — tappable
+
+   On tap: navigates to /trust-shield
+
+ 
+
+3. TRUST SHIELD PAGE (frontend/src/pages/TrustShield.jsx)
+
+   Full transparency screen. Sections:
+
+   - Header: Large shield icon + "Your Privacy is Protected"
+
+   - Data Promise cards (each with ✅ icon):
+
+     "Your OTP is NEVER stored or shared by this app"
+
+     "Your voice is NEVER recorded or uploaded"
+
+     "Session auto-clears after 5 minutes of inactivity"
+
+     "All your data stays on YOUR device"
+
+     "No ads. No tracking. No data selling."
+
+   - "Delete All My Data" button → clears localStorage + SQLite prefs → returns to onboarding
+
+   - RBI safe banking link (static text, not a live link for offline)
+
+   - TTS reads the page on load
+
+ 
+
+4. NETWORK HOOK (frontend/src/hooks/useNetwork.js)
+
+   export function useNetwork() {
+
+     // Returns: { isOnline, isSlowNetwork, effectiveType }
+
+     // isOnline: navigator.onLine + window events
+
+     // isSlowNetwork: navigator.connection.effectiveType === '2g' || 'slow-2g'
+
+     // Auto-updates on network change
+
+   }
+
+ 
+
+5. OFFLINE BANNER (frontend/src/components/OfflineBanner.jsx)
+
+   - Shown at top of every page when isOnline === false
+
+   - Yellow banner: "📶 You're offline. Educational content still works!"
+
+   - Disappears when connection restored (with smooth animation)
+
+ 
+
+6. LOW-BANDWIDTH MODE
+
+   - In frontend/src/App.jsx: if isSlowNetwork, add class 'low-bandwidth' to root
+
+   - globals.css: .low-bandwidth video, .low-bandwidth img { display: none }
+
+   - .low-bandwidth .animation { animation: none }
+
+   - Manual toggle in a Settings page or Home menu
+
+   - Banner when active: "📡 Low bandwidth mode — videos hidden to save data"
+
+ 
+
+7. SERVICE WORKER (frontend/public/sw.js)
+
+   Implement a cache-first strategy:
+
+   - On install: cache ALL static assets + ALL data JSON files:
+
+     /src/data/languages/en.json, hi.json, kn.json, te.json, ur.json
+
+     /src/data/glossary.json, kyc-tree.json, scam-rules.json,
+
+     tx-templates.json, emergency.json
+
+   - On fetch: serve from cache first, fallback to network
+
+   - For API calls: network first, fallback to cached response
+
+   Register in frontend/src/main.jsx:
+
+   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js')
+
+ 
+
+8. BIOMETRIC AUTH (frontend/src/hooks/useBiometric.js)
+
+   Simulate for hackathon demo:
+
+   export function useBiometric() {
+
+     async function authenticate() {
+
+       // If window.PublicKeyCredential exists → attempt WebAuthn
+
+       // Otherwise → show modal "Simulating biometric... tap to authenticate"
+
+       // Returns: { success: boolean, method: 'fingerprint'|'face'|'simulated' }
+
+     }
+
+     return { authenticate }
+
+   }
+
+   Show biometric option on app re-open if user has visited before (localStorage flag).
+
+   Add PinlessAuth.jsx component — "Forgot PIN? Use biometrics" screen.
+
+ 
+
+9. ERROR BOUNDARIES & LOADING STATES
+
+   - Create ErrorBoundary.jsx — catches JS errors, shows friendly error card in user's language
+
+   - Create LoadingScreen.jsx — spinner with "Loading... / लोड हो रहा है" based on lang
+
+   - Wrap every page in ErrorBoundary in App.jsx
+
+   - Add Suspense with LoadingScreen as fallback
+
+ 
+
+10. ACCESSIBILITY AUDIT & FIXES
+
+    Go through every component and ensure:
+
+    - All interactive elements have aria-label in user's language
+
+    - Color contrast ratio ≥ 4.5:1 (check primary blue, orange, red against white)
+
+    - All images have alt text
+
+    - Focus management: after modal opens, focus moves to modal; on close, returns to trigger
+
+    - Keyboard navigation works for all critical flows
+
+ 
+
+11. FINAL INTEGRATION CHECKLIST
+
+    - Verify: onboarding → home → voice assistant → scam check → emergency → trust shield
+
+    - Verify: offline mode — open app, disable wifi, all educational content loads
+
+    - Verify: language switch works on every page without refresh
+
+    - Verify: TTS speaks in correct language on every page
+
+    - Verify: EmergencyFAB visible on all pages
+
+ 
+
+12. VITE PWA CONFIG (vite.config.js)
+
+    Add vite-plugin-pwa for manifest.json:
+
+    name: "TrustBank AI", short_name: "TrustBank",
+
+    theme_color: "#1A56A0", background_color: "#ffffff",
+
+    icons for 192px and 512px, display: "standalone"
+
+ 
+
+13. DEPLOYMENT PREP
+
+    - frontend/README.md: "npm run build" → dist/ → GitHub Pages deploy commands
+
+    - backend/README.md: "pip install -r requirements.txt && python app.py" + Render.com deploy steps
+
+ 
+
+All components: mobile-first 375px, min 18px text, WCAG AA contrast, smooth animations.
+
+The app must feel like a professional, trustworthy product — NOT a hackathon prototype.
+
+
+
+
+
+
+
+
+5. Responsibility Matrix
+
+✅ = Owns and builds  |  🤝 = Collaborates  |  👀 = Reviews only  |  – = Not involved
+
+
+
+Feature / Module
+
+Member 1
+
+Member 2
+
+Member 3
+
+Member 4
+
+Project Setup & Repo
+
+✅
+
+–
+
+–
+
+–
+
+Vite + React Shell
+
+✅
+
+–
+
+–
+
+–
+
+Flask API Skeleton
+
+✅
+
+–
+
+–
+
+–
+
+Routing & Navigation
+
+✅
+
+–
+
+–
+
+–
+
+Smart Onboarding UI
+
+✅
+
+🤝
+
+–
+
+–
+
+Voice Input (SpeechRecognition)
+
+✅
+
+–
+
+–
+
+–
+
+Voice Output (SpeechSynthesis)
+
+✅
+
+–
+
+–
+
+–
+
+Voice Command Router
+
+✅
+
+🤝
+
+–
+
+–
+
+Language JSON Packs
+
+–
+
+✅
+
+–
+
+–
+
+Banking Terms Simplifier
+
+–
+
+✅
+
+–
+
+–
+
+Local Language Banking Guide
+
+–
+
+✅
+
+–
+
+–
+
+KYC Decision Tree
+
+–
+
+✅
+
+–
+
+–
+
+Tutorial Video Integration
+
+–
+
+✅
+
+–
+
+–
+
+Scam Detection Engine
+
+–
+
+–
+
+✅
+
+–
+
+Transaction Explainer
+
+–
+
+–
+
+✅
+
+–
+
+Emergency Banking Help
+
+–
+
+–
+
+✅
+
+–
+
+Confidence Layer Messages
+
+–
+
+–
+
+✅
+
+🤝
+
+Trust Shield Screens
+
+–
+
+–
+
+–
+
+✅
+
+Offline Mode (Service Worker)
+
+–
+
+–
+
+–
+
+✅
+
+Low-Bandwidth Mode
+
+–
+
+–
+
+–
+
+✅
+
+PIN-less Auth (Biometric)
+
+–
+
+–
+
+–
+
+✅
+
+Home Screen Integration
+
+🤝
+
+🤝
+
+🤝
+
+✅
+
+Accessibility Audit
+
+👀
+
+👀
+
+👀
+
+✅
+
+Final Demo Polish
+
+🤝
+
+🤝
+
+🤝
+
+✅
+
+
+
+6. Token Management Strategy
+
+With 4 members and multiple Antigravity accounts, here is how to stay efficient and never lose progress:
+
+
+
+6.1 Account Assignment
+
+Account A (Primary)
+
+Member 1 — Phase 1 + project management
+
+Account B
+
+Member 2 — Phase 2 (independent, no Phase 1 code needed to start data)
+
+Account C
+
+Member 3 — Phase 3 (work on JSON rules + engine in parallel with Phase 1)
+
+Account D
+
+Member 4 — Phase 4 integration (starts after Phase 1 is committed)
+
+Backup overflow
+
+Any member nearing token limit → continue in a new chat with the phase prompt
+
+
+
+6.2 Parallel Work Strategy
+
+Member 2 can start glossary.json and all language JSON packs IMMEDIATELY — no code dependency
+
+Member 3 can start scam-rules.json and tx-templates.json IMMEDIATELY — pure JSON data
+
+Member 1 starts Phase 1 code — creates folder structure + commits to GitHub
+
+Once Phase 1 is on GitHub: Members 2, 3, 4 clone and work in their folders
+
+Each member commits only to their designated folders — zero merge conflicts
+
+
+
+6.3 Mid-Phase Account Switch Protocol
+
+If You Run Out of Tokens Mid-Phase
+
+Step 1: Commit all current code to GitHub before tokens expire
+
+Step 2: Open new account — paste the Phase prompt from this document
+
+Step 3: Add: 'Here is what is already done:' + paste the committed file list
+
+Step 4: Add: 'Continue from where we left off. Do NOT redo completed parts.'
+
+Step 5: The new session will pick up exactly where you stopped
+
+
+
+
+
+6.4 Token Efficiency Tips
+
+Always paste the phase prompt as the FIRST message — context is self-contained
+
+Ask for ONE file or ONE component at a time, not everything at once
+
+Say 'just the component, no explanation' to skip verbose commentary
+
+Once a file is done and committed, say 'skip [filename], already done'
+
+Use 'generate only the JSON data, no code' for data-only tasks
+
+
+
+7. Git Workflow
+
+7.1 Branch Strategy
+
+main
+
+Protected — only Phase 4 (integration) merges here for final demo
+
+phase/1-foundation
+
+Member 1 works here
+
+phase/2-knowledge
+
+Member 2 works here
+
+phase/3-safety
+
+Member 3 works here
+
+phase/4-ux
+
+Member 4 works here — merges all others at end
+
+
+
+7.2 Merge Order
+
+Phase 1 → main first (foundation must be stable)
+
+Phase 2 → phase/4-ux (Member 4 merges after Phase 2 complete)
+
+Phase 3 → phase/4-ux (Member 4 merges after Phase 3 complete)
+
+phase/4-ux → main (final integration, Member 4 resolves any conflicts)
+
+
+
+7.3 Commit Convention
+
+feat(phase1): add voice recognition hook with browser fallback
+
+feat(phase2): add Kannada language pack + glossary terms
+
+feat(phase3): implement scam detection engine with 20 rules
+
+fix(phase4): resolve offline cache miss on kyc-tree.json
+
+chore: update README with local setup steps
+
+
+
+8. Hackathon Demo Flow (3 Minutes)
+
+0:00 – 0:20
+
+Open app → Language select screen (choose Kannada) → Persona = Elderly
+
+0:20 – 0:45
+
+Home screen loads → Trust Badge visible → voice prompt shown
+
+0:45 – 1:15
+
+Tap mic → say 'UPI yenu?' → Voice assistant responds in Kannada with TTS
+
+1:15 – 1:40
+
+Navigate to Check Scam → paste fake OTP SMS → RED ALERT fires with voice warning
+
+1:40 – 2:00
+
+Paste real debit SMS → Transaction Explainer shows plain-language explanation
+
+2:00 – 2:20
+
+Toggle airplane mode → offline banner appears → open Learn page → works!
+
+2:20 – 2:40
+
+Tap Trust Shield → show data privacy promises → judges see trust-first design
+
+2:40 – 3:00
+
+Back to home → tap Emergency → show card blocked flow → helplines visible
+
+
+
+
+
+TrustBank AI — Architecture & Team Playbook v1.0  |  Built with Antigravity
+
+Four members. Four phases. One mission — banking for every Indian.
+
+	TrustBank AI — Architecture & Team Playbook	Page  of

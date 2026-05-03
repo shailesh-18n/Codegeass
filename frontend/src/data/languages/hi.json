@@ -1,0 +1,86 @@
+{
+  "onboarding": {
+    "title": "TrustBank AI में आपका स्वागत है",
+    "pickLang": "अपनी भाषा चुनें",
+    "pickType": "मैं एक हूँ...",
+    "continue": "आगे बढ़ें"
+  },
+  "home": {
+    "welcome": "नमस्ते",
+    "voicePrompt": "बोलने के लिए टैप करें",
+    "voiceHelp": "आवाज़ सहायता",
+    "learnBanking": "बैंकिंग सीखें",
+    "checkScam": "धोखाधड़ी जांचें",
+    "myTransactions": "मेरे लेनदेन",
+    "kycHelp": "KYC सहायता",
+    "emergency": "आपातकाल",
+    "learn": "सीखें",
+    "video": "वीडियो",
+    "scam": "घोटाला",
+    "sms": "संदेश",
+    "kyc": "केवाईसी",
+    "sos": "आपातकाल",
+    "tip": "सुझाव"
+  },
+  "voice": {
+    "listening": "सुन रहा हूँ...",
+    "tapToSpeak": "बोलने के लिए माइक टैप करें",
+    "notUnderstood": "मुझे समझ नहीं आया, कृपया फिर से प्रयास करें।",
+    "listenAgain": "फिर सुनें",
+    "clear": "साफ़ करें",
+    "typeHere": "यहां टाइप करें...",
+    "ask": "पूछें",
+    "thinking": "सोच रहा हूँ..."
+  },
+  "scam": {
+    "alertTitle": "धोखाधड़ी की चेतावनी",
+    "safe": "आप सुरक्षित हैं"
+  },
+  "emergency": {
+    "title": "आपातकालीन सहायता"
+  },
+  "trust": {
+    "title": "ट्रस्ट शील्ड"
+  },
+  "kyc": {
+    "title": "KYC सहायक",
+    "pan": "PAN लिंक करें",
+    "aadhaar": "Aadhaar लिंक करें",
+    "upload": "दस्तावेज़ अपलोड करें",
+    "videoKyc": "वीडियो KYC"
+  },
+  "learn": {
+    "title": "बैंकिंग गाइड",
+    "search": "विषय खोजें...",
+    "topics": "विषय"
+  },
+  "glossary": {
+    "title": "बैंकिंग शब्दावली",
+    "listen": "सुनें"
+  },
+  "tutorial": {
+    "title": "ट्यूटोरियल",
+    "watch": "वीडियो देखें"
+  },
+  "ui": {
+    "scamTitle": "धोखाधड़ी जांच",
+    "scamDesc": "संदिग्ध संदेश या कॉल का वर्णन करें।",
+    "tapToSpeak": "बोलने के लिए टैप करें",
+    "listening": "सुन रहा हूँ...",
+    "orPaste": "या टेक्स्ट पेस्ट करें:",
+    "pasteScam": "संदिग्ध SMS यहां पेस्ट करें...",
+    "checkNow": "अभी जांचें",
+    "smsTitle": "SMS व्याख्या",
+    "smsDesc": "इसे समझने के लिए अपना बैंक SMS पढ़ें या पेस्ट करें।",
+    "speakSms": "अपना SMS बोलें",
+    "pasteSms": "बैंक SMS यहां पेस्ट करें...",
+    "explainSms": "SMS समझाएं",
+    "reading": "पढ़ रहा हूँ...",
+    "safeStatus": "यह सुरक्षित लग रहा है",
+    "safeDesc": "हमें कोई ज्ञात घोटाला नहीं मिला। लेकिन कभी अपना OTP साझा न करें।",
+    "success": "सफल",
+    "failed": "विफल",
+    "pending": "लंबित",
+    "nextSteps": "अगले कदम:"
+  }
+}

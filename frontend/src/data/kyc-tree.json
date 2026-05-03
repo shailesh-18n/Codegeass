@@ -1,0 +1,111 @@
+{
+  "root": {
+    "question": {
+      "en": "What do you need help with?",
+      "hi": "आपको किस चीज़ में मदद चाहिए?",
+      "kn": "ನಿಮಗೆ ಯಾವ ಸಹಾಯ ಬೇಕು?",
+      "te": "మీకు దేనిలో సహాయం కావాలి?",
+      "ur": "آپ کو کس چیز میں مدد چاہیے؟"
+    },
+    "options": [
+      {
+        "label": {"en": "Link PAN card", "hi": "PAN लिंक करें", "kn": "PAN ಲಿಂಕ್ ಮಾಡಿ", "te": "PAN లింక్ చేయండి", "ur": "PAN لنک کریں"},
+        "nextId": "pan_start"
+      },
+      {
+        "label": {"en": "Link Aadhaar", "hi": "आधार लिंक करें", "kn": "ಆಧಾರ್ ಲಿಂಕ್ ಮಾಡಿ", "te": "ఆధార్ లింక్ చేయండి", "ur": "آدھار لنک کریں"},
+        "nextId": "aadhaar_start"
+      },
+      {
+        "label": {"en": "Video KYC", "hi": "वीडियो KYC", "kn": "ವೀಡಿಯೊ KYC", "te": "వీడియో KYC", "ur": "ویڈیو KYC"},
+        "nextId": "video_kyc"
+      }
+    ]
+  },
+  "pan_start": {
+    "question": {
+      "en": "Do you have your PAN card with you?",
+      "hi": "क्या आपके पास अपना पैन कार्ड है?",
+      "kn": "ನಿಮ್ಮ ಬಳಿ PAN ಕಾರ್ಡ್ ಇದೆಯೇ?",
+      "te": "మీ దగ్గర మీ PAN కార్డు ఉందా?",
+      "ur": "کیا آپ کے پاس اپنا پین کارڈ ہے؟"
+    },
+    "options": [
+      {
+        "label": {"en": "Yes, I have it", "hi": "हाँ, मेरे पास है", "kn": "ಹೌದು, ನನ್ನಲ್ಲಿದೆ", "te": "అవును, నా దగ్గర ఉంది", "ur": "ہاں، میرے پاس ہے"},
+        "nextId": "pan_upload"
+      },
+      {
+        "label": {"en": "No, I don't have it", "hi": "नहीं, मेरे पास नहीं है", "kn": "ಇಲ್ಲ, ನನ್ನ ಬಳಿ ಇಲ್ಲ", "te": "లేదు, నా దగ్గర లేదు", "ur": "نہیں، میرے پاس نہیں ہے"},
+        "nextId": "pan_apply"
+      }
+    ]
+  },
+  "pan_upload": {
+    "isFinal": true,
+    "instructions": [
+      {"en": "Open the bank app or website.", "hi": "बैंक ऐप या वेबसाइट खोलें।"},
+      {"en": "Go to 'Profile' > 'Update KYC'.", "hi": "'प्रोफाइल' > 'KYC अपडेट' पर जाएं।"},
+      {"en": "Enter your 10-digit PAN number.", "hi": "अपना 10-अंकों का पैन नंबर दर्ज करें।"},
+      {"en": "Upload a clear photo of the PAN card.", "hi": "पैन कार्ड की एक साफ फोटो अपलोड करें।"}
+    ],
+    "helplineNumber": "1800-425-00000"
+  },
+  "pan_apply": {
+    "isFinal": true,
+    "instructions": [
+      {"en": "You need a PAN card to do full KYC.", "hi": "पूर्ण KYC करने के लिए आपको पैन कार्ड की आवश्यकता है।"},
+      {"en": "Visit the nearest NSDL office or apply online.", "hi": "निकटतम NSDL कार्यालय जाएँ या ऑनलाइन आवेदन करें।"},
+      {"en": "Or visit your bank branch for assistance.", "hi": "या सहायता के लिए अपनी बैंक शाखा में जाएँ।"}
+    ],
+    "helplineNumber": "1800-180-1961"
+  },
+  "aadhaar_start": {
+    "question": {
+      "en": "Is your mobile number linked to Aadhaar?",
+      "hi": "क्या आपका मोबाइल नंबर आधार से लिंक है?",
+      "kn": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಆಗಿದೆಯೇ?",
+      "te": "మీ మొబైల్ నంబర్ ఆధార్‌కి లింక్ చేయబడిందా?",
+      "ur": "کیا آپ کا موبائل نمبر آدھار سے منسلک ہے؟"
+    },
+    "options": [
+      {
+        "label": {"en": "Yes", "hi": "हाँ", "kn": "ಹೌದು", "te": "అవును", "ur": "ہاں"},
+        "nextId": "aadhaar_otp"
+      },
+      {
+        "label": {"en": "No / I don't know", "hi": "नहीं / मुझे नहीं पता", "kn": "ಇಲ್ಲ / ನನಗೆ ತಿಳಿದಿಲ್ಲ", "te": "లేదు / నాకు తెలియదు", "ur": "نہیں / مجھے نہیں معلوم"},
+        "nextId": "aadhaar_branch"
+      }
+    ]
+  },
+  "aadhaar_otp": {
+    "isFinal": true,
+    "instructions": [
+      {"en": "Great! You can link Aadhaar using OTP.", "hi": "बढ़िया! आप OTP का उपयोग करके आधार लिंक कर सकते हैं।"},
+      {"en": "Go to 'Profile' > 'Link Aadhaar'.", "hi": "'प्रोफाइल' > 'आधार लिंक करें' पर जाएं।"},
+      {"en": "Enter your 12-digit Aadhaar number.", "hi": "अपना 12-अंकों का आधार नंबर दर्ज करें।"},
+      {"en": "Enter the OTP sent to your phone to verify.", "hi": "सत्यापित करने के लिए आपके फोन पर भेजा गया OTP दर्ज करें।"}
+    ],
+    "helplineNumber": "1947"
+  },
+  "aadhaar_branch": {
+    "isFinal": true,
+    "instructions": [
+      {"en": "You must visit a branch or Aadhaar center.", "hi": "आपको किसी शाखा या आधार केंद्र पर जाना होगा।"},
+      {"en": "Take your original Aadhaar card with you.", "hi": "अपना मूल आधार कार्ड अपने साथ ले जाएं।"},
+      {"en": "Ask them to update your mobile number.", "hi": "उन्हें अपना मोबाइल नंबर अपडेट करने के लिए कहें।"}
+    ],
+    "helplineNumber": "1947"
+  },
+  "video_kyc": {
+    "isFinal": true,
+    "instructions": [
+      {"en": "Keep your original PAN card ready.", "hi": "अपना मूल पैन कार्ड तैयार रखें।"},
+      {"en": "Keep a blank white paper and a black/blue pen.", "hi": "एक कोरा सफेद कागज और एक काला/नीला पेन रखें।"},
+      {"en": "Ensure you have a good internet connection and lighting.", "hi": "सुनिश्चित करें कि आपके पास एक अच्छा इंटरनेट कनेक्शन और रोशनी है।"},
+      {"en": "Click on 'Start Video KYC' in your bank app.", "hi": "अपने बैंक ऐप में 'वीडियो KYC शुरू करें' पर क्लिक करें।"}
+    ],
+    "helplineNumber": "1800-425-00000"
+  }
+}

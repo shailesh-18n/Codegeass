@@ -1,0 +1,58 @@
+[
+  {
+    "id": "save_money",
+    "keywords": ["save money", "save", "paisa bachao", "बचत", "how to save", "savings"],
+    "answer": {
+      "en": "To save money, create a monthly budget, avoid unnecessary expenses, and automatically put a portion of your income into a Savings Account or Recurring Deposit (RD).",
+      "hi": "पैसे बचाने के लिए, एक मासिक बजट बनाएं, अनावश्यक खर्चों से बचें, और अपनी आय का एक हिस्सा बचत खाते या आरडी (RD) में डालें।"
+    }
+  },
+  {
+    "id": "invest",
+    "keywords": ["invest", "nivesh", "निवेश", "where to put money", "grow money", "how to invest", "stock", "mutual fund"],
+    "answer": {
+      "en": "You can start investing with small amounts. For guaranteed safe returns, open a Fixed Deposit (FD). For higher growth, you can start an SIP in Mutual Funds.",
+      "hi": "आप छोटी राशि से निवेश शुरू कर सकते हैं। सुरक्षित रिटर्न के लिए, फिक्स्ड डिपॉजिट (FD) खोलें। अधिक वृद्धि के लिए, आप म्यूचुअल फंड में SIP शुरू कर सकते हैं।"
+    }
+  },
+  {
+    "id": "open_account",
+    "keywords": ["open account", "khata kholo", "खाता खोलो", "new account", "create account", "bank account"],
+    "answer": {
+      "en": "To open a new bank account, you need your Aadhaar Card and PAN Card. You can visit your nearest branch or use our Video KYC feature to open it from home.",
+      "hi": "नया बैंक खाता खोलने के लिए, आपको अपने आधार कार्ड और पैन कार्ड की आवश्यकता है। आप अपनी निकटतम शाखा में जा सकते हैं या घर से खोलने के लिए हमारे वीडियो KYC फीचर का उपयोग कर सकते हैं।"
+    }
+  },
+  {
+    "id": "get_loan",
+    "keywords": ["loan", "लोन", "कर्ज", "borrow", "उधार", "need money", "claim loan"],
+    "answer": {
+      "en": "To get a loan, you need a good credit score (CIBIL). The bank will check your income and ability to repay. Never take a loan from unverified apps; always use a trusted bank.",
+      "hi": "लोन प्राप्त करने के लिए, आपको एक अच्छे क्रेडिट स्कोर (CIBIL) की आवश्यकता होती है। बैंक आपकी आय की जांच करेगा। कभी भी असत्यापित ऐप्स से लोन न लें; हमेशा एक विश्वसनीय बैंक का उपयोग करें।"
+    }
+  },
+  {
+    "id": "safe_banking",
+    "keywords": ["safe", "surakshit", "सुरक्षित", "is my money safe", "protect", "security"],
+    "answer": {
+      "en": "Your money is safe in the bank. To keep it safe, NEVER share your OTP, PIN, or CVV with anyone, not even bank employees.",
+      "hi": "आपका पैसा बैंक में सुरक्षित है। इसे सुरक्षित रखने के लिए, अपना OTP, PIN या CVV कभी भी किसी के साथ साझा न करें, बैंक कर्मचारियों के साथ भी नहीं।"
+    }
+  },
+  {
+    "id": "credit_card",
+    "keywords": ["credit card", "क्रेडिट कार्ड", "credit"],
+    "answer": {
+      "en": "Credit cards let you borrow money for purchases. Always pay the full bill on time to avoid high interest charges.",
+      "hi": "क्रेडिट कार्ड आपको खरीदारी के लिए पैसे उधार लेने देते हैं। उच्च ब्याज शुल्क से बचने के लिए हमेशा समय पर पूरा बिल चुकाएं।"
+    }
+  },
+  {
+    "id": "balance",
+    "keywords": ["balance", "बैलेंस", "account balance", "check balance"],
+    "answer": {
+      "en": "To check your balance safely, use the bank's official app, missed call service, or check your passbook. Never share your PIN to check your balance.",
+      "hi": "अपना बैलेंस सुरक्षित रूप से जांचने के लिए, बैंक के आधिकारिक ऐप, मिस्ड कॉल सेवा का उपयोग करें या अपनी पासबुक की जांच करें। अपना बैलेंस जांचने के लिए कभी भी अपना पिन साझा न करें।"
+    }
+  }
+]

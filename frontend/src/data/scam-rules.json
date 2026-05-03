@@ -1,0 +1,87 @@
+[
+  {
+    "id": "otp_share",
+    "keywords": [
+      "share otp",
+      "otp share",
+      "otp batao",
+      "otp bhejo",
+      "send otp",
+      "share cvv"
+    ],
+    "severity": "CRITICAL",
+    "category": "OTP Fraud",
+    "message": {
+      "en": "DANGER! Banks NEVER ask for your OTP or CVV. This is a scam!",
+      "hi": "खतरा! बैंक कभी भी आपका OTP या CVV नहीं मांगते। यह एक धोखा है!",
+      "kn": "ಅಪಾಯ! ಬ್ಯಾಂಕ್‌ಗಳು ಎಂದಿಗೂ ನಿಮ್ಮ OTP ಅಥವಾ CVV ಕೇಳುವುದಿಲ್ಲ. ಇದೊಂದು ವಂಚನೆ!",
+      "te": "ప్రమాదం! బ్యాంకులు మీ OTP లేదా CVV అడగవు. ఇది ఒక మోసం!",
+      "ur": "خطرہ! بینک کبھی بھی آپ کا OTP یا CVV نہیں مانگتے۔ یہ ایک دھوکہ ہے!"
+    },
+    "tip": {
+      "en": "Hang up immediately and call your banks official number.",
+      "hi": "तुरंत फोन काटें और अपने बैंक के आधिकारिक नंबर पर कॉल करें।",
+      "kn": "ತಕ್ಷಣವೇ ಫೋನ್ ಕಟ್ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನ ಅಧಿಕೃತ ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಿ.",
+      "te": "వెంటనే ఫోన్ కట్ చేసి మీ బ్యాంక్ అధికారిక నంబర్‌కు కాల్ చేయండి.",
+      "ur": "فورا فون کاٹ دیں اور اپنے بینک کے سرکاری نمبر پر کال کریں۔"
+    }
+  },
+  {
+    "id": "remote_access",
+    "keywords": [
+      "anydesk",
+      "teamviewer",
+      "quicksupport",
+      "screen share"
+    ],
+    "severity": "CRITICAL",
+    "category": "Remote Access Scam",
+    "message": {
+      "en": "DANGER! Do not install this app. Scammers are trying to control your phone.",
+      "hi": "खतरा! इस ऐप को इंस्टॉल न करें। स्कैमर आपके फोन को कंट्रोल करने की कोशिश कर रहे हैं।"
+    },
+    "tip": {
+      "en": "Delete the app immediately if you downloaded it.",
+      "hi": "अगर आपने ऐप डाउनलोड किया है तो तुरंत डिलीट कर दें।"
+    }
+  },
+  {
+    "id": "fake_lottery",
+    "keywords": [
+      "lottery",
+      "lucky draw",
+      "prize won",
+      "kbc winner",
+      "jio lottery"
+    ],
+    "severity": "HIGH",
+    "category": "Fake Prize Scam",
+    "message": {
+      "en": "WARNING! You have NOT won a lottery. Do not pay any registration fee.",
+      "hi": "चेतावनी! आपने कोई लॉटरी नहीं जीती है। कोई भी रजिस्ट्रेशन फीस न दें।"
+    },
+    "tip": {
+      "en": "Block the number. Real lotteries do not ask for money upfront.",
+      "hi": "नंबर ब्लॉक करें। असली लॉटरी पहले पैसे नहीं मांगती।"
+    }
+  },
+  {
+    "id": "kyc_urgency",
+    "keywords": [
+      "account blocked",
+      "kyc suspended",
+      "update pan immediately",
+      "update aadhaar immediately"
+    ],
+    "severity": "HIGH",
+    "category": "KYC Panic Scam",
+    "message": {
+      "en": "WARNING! Banks never threaten to block your account over SMS.",
+      "hi": "चेतावनी! बैंक कभी भी SMS के जरिए अकाउंट ब्लॉक करने की धमकी नहीं देते।"
+    },
+    "tip": {
+      "en": "Visit your bank branch directly instead of clicking any links.",
+      "hi": "किसी भी लिंक पर क्लिक करने के बजाय सीधे अपनी बैंक शाखा जाएं।"
+    }
+  }
+]

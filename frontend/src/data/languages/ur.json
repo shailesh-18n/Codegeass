@@ -1,0 +1,86 @@
+{
+  "onboarding": {
+    "title": "TrustBank AI میں خوش آمدید",
+    "pickLang": "اپنی زبان منتخب کریں",
+    "pickType": "میں ایک ہوں...",
+    "continue": "جاری رہے"
+  },
+  "home": {
+    "welcome": "ہیلو",
+    "voicePrompt": "بولنے کے لیے ٹیپ کریں",
+    "voiceHelp": "وائس ہیلپ",
+    "learnBanking": "بینکنگ سیکھیں",
+    "checkScam": "دھوکہ دہی چیک کریں",
+    "myTransactions": "میرے لین دین",
+    "kycHelp": "KYC مدد",
+    "emergency": "ہنگامی صورتحال",
+    "learn": "سیکھیں",
+    "video": "ویڈیوز",
+    "scam": "دھوکہ",
+    "sms": "پیغام",
+    "kyc": "کے وائی سی",
+    "sos": "مدد",
+    "tip": "مشورہ"
+  },
+  "voice": {
+    "listening": "سن رہا ہوں...",
+    "tapToSpeak": "بولنے کے لیے مائیک کو تھپتھپائیں",
+    "notUnderstood": "مجھے سمجھ نہیں آیا، براہ کرم دوبارہ کوشش کریں۔",
+    "listenAgain": "دوبارہ سنیں",
+    "clear": "صاف کریں",
+    "typeHere": "یہاں ٹائپ کریں...",
+    "ask": "پوچھیں",
+    "thinking": "سوچ رہا ہے..."
+  },
+  "scam": {
+    "alertTitle": "اسکیم الرٹ",
+    "safe": "آپ محفوظ ہیں"
+  },
+  "emergency": {
+    "title": "ہنگامی مدد"
+  },
+  "trust": {
+    "title": "ٹرسٹ شیلڈ"
+  },
+  "kyc": {
+    "title": "KYC اسسٹنٹ",
+    "pan": "PAN لنک کریں",
+    "aadhaar": "Aadhaar لنک کریں",
+    "upload": "دستاویزات اپ لوڈ کریں",
+    "videoKyc": "ویڈیو KYC"
+  },
+  "learn": {
+    "title": "بینکنگ گائیڈ",
+    "search": "موضوعات تلاش کریں...",
+    "topics": "موضوعات"
+  },
+  "glossary": {
+    "title": "بینکنگ کی اصطلاحات",
+    "listen": "سنیں"
+  },
+  "tutorial": {
+    "title": "ٹیوٹوریلز",
+    "watch": "ویڈیو دیکھیں"
+  },
+  "ui": {
+    "scamTitle": "دھوکہ دہی چیکر",
+    "scamDesc": "مشکوک پیغام یا کال کی وضاحت کریں۔",
+    "tapToSpeak": "بولنے کے لیے ٹیپ کریں",
+    "listening": "سن رہا ہوں...",
+    "orPaste": "یا متن پیسٹ کریں:",
+    "pasteScam": "مشکوک SMS یہاں پیسٹ کریں...",
+    "checkNow": "ابھی چیک کریں",
+    "smsTitle": "SMS کی وضاحت",
+    "smsDesc": "سمجھنے کے لیے اپنا بینک SMS پڑھیں یا پیسٹ کریں۔",
+    "speakSms": "اپنا SMS بولیں",
+    "pasteSms": "بینک SMS یہاں پیسٹ کریں...",
+    "explainSms": "SMS کی وضاحت کریں",
+    "reading": "پڑھ رہا ہوں...",
+    "safeStatus": "یہ محفوظ لگ رہا ہے",
+    "safeDesc": "کوئی دھوکہ دہی نہیں ملی۔ لیکن اپنا OTP کبھی شیئر نہ کریں۔",
+    "success": "کامیاب",
+    "failed": "ناکام",
+    "pending": "زیر التواء",
+    "nextSteps": "اگلے اقدامات:"
+  }
+}

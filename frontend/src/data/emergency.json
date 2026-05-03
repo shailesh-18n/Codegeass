@@ -1,0 +1,58 @@
+{
+  "scenarios": [
+    {
+      "id": "card_blocked",
+      "icon": "💳",
+      "title": {
+        "en": "My card is blocked/stolen",
+        "hi": "मेरा कार्ड ब्लॉक/चोरी हो गया है"
+      },
+      "steps": [
+        {
+          "en": "Call your bank immediately to block the card permanently.",
+          "hi": "कार्ड को स्थायी रूप से ब्लॉक करने के लिए तुरंत अपने बैंक को कॉल करें।"
+        },
+        {
+          "en": "Do not share your PIN with anyone on the call.",
+          "hi": "कॉल पर किसी के साथ अपना पिन शेयर न करें।"
+        }
+      ]
+    },
+    {
+      "id": "unauthorized_debit",
+      "icon": "💸",
+      "title": {
+        "en": "Money deducted without my knowledge",
+        "hi": "मेरी जानकारी के बिना पैसे कट गए"
+      },
+      "steps": [
+        {
+          "en": "Call 1930 immediately to report financial fraud.",
+          "hi": "वित्तीय धोखाधड़ी की रिपोर्ट करने के लिए तुरंत 1930 पर कॉल करें।"
+        },
+        {
+          "en": "Freeze your bank account using Net Banking or by calling the bank.",
+          "hi": "नेट बैंकिंग का उपयोग करके या बैंक को कॉल करके अपने बैंक खाते को फ्रीज करें।"
+        }
+      ]
+    }
+  ],
+  "helplines": [
+    {
+      "name": "National Cyber Crime Helpline",
+      "number": "1930"
+    },
+    {
+      "name": "SBI 24x7 Helpline",
+      "number": "1800-11-2211"
+    },
+    {
+      "name": "HDFC 24x7 Helpline",
+      "number": "1800-202-6161"
+    },
+    {
+      "name": "ICICI 24x7 Helpline",
+      "number": "1800-102-4242"
+    }
+  ]
+}
